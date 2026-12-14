@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "paradigm": "OpenMP",
+  "requested_workers": 8,
+  "actual_workers": 8,
+  "schedule": "guided",
+  "chunk": 4,
+  "files": 512,
+  "bytes": 232728813,
+  "valid_words": 17757935,
+  "unique_words": 329336,
+  "scan_sec": 0.001600059,
+  "compute_sec": 0.451820515,
+  "aggregation_sec": 0.074035375,
+  "kernel_sec": 0.52585589,
+  "sort_export_sec": 0.085583495,
+  "pipeline_sec": 0.613039444,
+  "workers": [
+    {"id":0,"files":68,"bytes":28433085,"words":2130693,"errors":0,"compute_sec":0.254199846,"cpu_start":8,"cpu_end":6},
+    {"id":1,"files":73,"bytes":27383739,"words":2018708,"errors":0,"compute_sec":0.257754402,"cpu_start":25,"cpu_end":12},
+    {"id":2,"files":49,"bytes":45977926,"words":3821654,"errors":0,"compute_sec":0.450325781,"cpu_start":20,"cpu_end":6},
+    {"id":3,"files":61,"bytes":26633372,"words":1992436,"errors":0,"compute_sec":0.2448464,"cpu_start":18,"cpu_end":4},
+    {"id":4,"files":69,"bytes":24581419,"words":1820088,"errors":0,"compute_sec":0.24501494,"cpu_start":27,"cpu_end":0},
+    {"id":5,"files":50,"bytes":27222099,"words":2006398,"errors":0,"compute_sec":0.249242527,"cpu_start":22,"cpu_end":10},
+    {"id":6,"files":82,"bytes":26609226,"words":2019193,"errors":0,"compute_sec":0.248918973,"cpu_start":0,"cpu_end":2},
+    {"id":7,"files":60,"bytes":25887947,"words":1948765,"errors":0,"compute_sec":0.24794979,"cpu_start":24,"cpu_end":7}
+  ]
+}

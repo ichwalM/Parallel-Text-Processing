@@ -1,0 +1,27 @@
+{
+  "named_functions": 13,
+  "lambdas": 3,
+  "source_files": 4,
+  "all_callables_documented": true,
+  "all_snippets_verbatim": true,
+  "all_sections_have_contract_flow_errors_and_presenter_notes": true,
+  "source_unchanged_during_generation": true,
+  "html_and_word_snippets_verified": true,
+  "word_presenter_explanations_verified": true,
+  "source_sha256": {
+    "src/wordcount.hpp": "7da4aa7ce23eb4aa6d0f16216bb12ca095f8ed4d535fdcccc97bf38cdd2aeea8",
+    "src/serial.cpp": "c3745f9ad8fd77289415e8f8ac4e48e52f1f2d1232a9cec8cc09180415c28e99",
+    "src/openmp.cpp": "30f7a4b9d163ecd5111ff138ddb4dda7b461e59e8aab636bcd3e2732ddf709ba",
+    "src/mpi_wordcount.cpp": "3347b59c89460b0097fde7b4bb31a00afe359ba38cf4b891f2ff893bb35bbcec"
+  },
+  "matches_benchmark_snapshot": {
+    "src/wordcount.hpp": true,
+    "src/serial.cpp": true,
+    "src/openmp.cpp": true,
+    "src/mpi_wordcount.cpp": true
+  },
+  "scope": "All C++ application code in src/. Python scripts and tests are supporting tools, not part of this function inventory.",
+  "browser_render_review": true,
+  "search_filter_verified": true,
+  "mobile_no_page_overflow": true
+}

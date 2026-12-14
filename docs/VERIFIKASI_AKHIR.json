@@ -1,0 +1,12 @@
+{
+  "state": "complete",
+  "verified_utc": "2026-11-30T01:42:57.090430+00:00",
+  "run": "statistic/runs/2026-11-30-pg19",
+  "run_sha256sums_sha256": "e556290fd87518d537d46caf530ba80f0a62975d0f29e4ed8803e44d5df0c528",
+  "source_snapshot_matches_fingerprints": true,
+  "input_content_reverified": true,
+  "docx_paragraphs": 632,
+  "docx_tables": 11,
+  "docx_images": 5,
+  "report_no_unfilled_data_markers": true
+}

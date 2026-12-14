@@ -5,13 +5,15 @@ Dataset/
 *.7z
 *.csv
 !statistic/*.csv
+!statistic/**/*.csv
+!docs/*.csv
 
 build/
 *.o
 *.out
 *.exe
 
-pycache/
+__pycache__/
 *.pyc
 .venv/
 venv/
@@ -21,3 +23,7 @@ venv/
 .DS_Store
 Thumbs.db
 *~
+
+# Temporary lock files created by office applications
+.~lock.*#
+~$*

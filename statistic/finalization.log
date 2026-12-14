@@ -1,0 +1,46 @@
+Run complete; membangun hasil dan laporan
+Arsip tervalidasi: 12 berkas, /home/ichwal/Desktop/Komputasi-Pararel-2026/statistic/runs/2026-11-30-pg19/source_snapshot
+/home/ichwal/Desktop/Komputasi-Pararel-2026/statistic/runs/2026-11-30-pg19/RESULTS.md
+Grafik korpus dan Top-15 dibuat dari input/output run
+PASS: 156 percobaan; 681 artefak; scope=['sample', 'full']
+SHA256SUMS SHA-256: e556290fd87518d537d46caf530ba80f0a62975d0f29e4ed8803e44d5df0c528
+PASS: 156 percobaan; 681 artefak; scope=['sample', 'full']
+SHA256SUMS SHA-256: e556290fd87518d537d46caf530ba80f0a62975d0f29e4ed8803e44d5df0c528
+/home/ichwal/Desktop/Komputasi-Pararel-2026/docs/LAPORAN_DRAFT.md
+PASS: 26 konfigurasi, statistik seluruh fase, tabel laporan, hash, dan 5 gambar Word sesuai bukti
+README.md: OK
+Makefile: OK
+.gitignore: OK
+requirements-analysis.txt: OK
+requirements-report.txt: OK
+docs/LAPORAN_DRAFT.docx: OK
+docs/LAPORAN_DRAFT.md: OK
+docs/LAPORAN_TEMPLATE.md: OK
+docs/METODOLOGI.md: OK
+docs/PANDUAN_PENGUJIAN.md: OK
+docs/README.md: OK
+docs/TEST_INTEGRITAS.log: OK
+docs/TOP50_TERVERIFIKASI.csv: OK
+docs/VERIFIKASI_AKHIR.json: OK
+docs/report_provenance.json: OK
+docs/requirements-report.lock.txt: OK
+src/mpi_wordcount.cpp: OK
+src/openmp.cpp: OK
+src/serial.cpp: OK
+src/wordcount.hpp: OK
+scripts/analyze_results.py: OK
+scripts/archive_run_sources.py: OK
+scripts/audit_report.py: OK
+scripts/benchmark.py: OK
+scripts/build_report.py: OK
+scripts/finalize_experiment.py: OK
+scripts/package_deliverables.py: OK
+scripts/plot_corpus.py: OK
+scripts/verify_artifacts.py: OK
+tests/test_evidence.py: OK
+tests/test_wordcount.py: OK
+statistic/README.md: OK
+statistic/generate_statistics.py: OK
+statistic/runs/2026-11-30-pg19/SHA256SUMS: OK
+FINAL COMPLETE
+SHA-256 docs/SHA256SUMS: 6b8dec1922bdc0b0fbaa2630f48197368391282ffd2d980f575de40cbc25551a

@@ -1,0 +1,96 @@
+make: Nothing to be done for 'all'.
+python3 tests/test_wordcount.py
+test_invalid_input_rejected (__main__.WordCountTest.test_invalid_input_rejected) ... ok
+test_oracle_and_all_frequencies (__main__.WordCountTest.test_oracle_and_all_frequencies) ... ok
+test_read_failure_rejected (__main__.WordCountTest.test_read_failure_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.551s
+
+OK
+{
+  "schema_version": 1,
+  "paradigm": "Serial",
+  "requested_workers": 1,
+  "actual_workers": 1,
+  "schedule": "serial",
+  "chunk": 0,
+  "files": 512,
+  "bytes": 232728813,
+  "valid_words": 17757935,
+  "unique_words": 329336,
+  "scan_sec": 0.049804494,
+  "compute_sec": 2.164992147,
+  "aggregation_sec": 0,
+  "kernel_sec": 2.164992147,
+  "sort_export_sec": 0.100107287,
+  "pipeline_sec": 2.314903928,
+  "workers": [
+    {"id":0,"files":512,"bytes":232728813,"words":17757935,"errors":0,"compute_sec":2.164992147,"cpu_start":1,"cpu_end":7}
+  ]
+}
+{
+  "schema_version": 1,
+  "paradigm": "OpenMP",
+  "requested_workers": 8,
+  "actual_workers": 8,
+  "schedule": "dynamic",
+  "chunk": 4,
+  "files": 512,
+  "bytes": 232728813,
+  "valid_words": 17757935,
+  "unique_words": 329336,
+  "scan_sec": 0.001427939,
+  "compute_sec": 0.426592215,
+  "aggregation_sec": 0.081647265,
+  "kernel_sec": 0.50823948,
+  "sort_export_sec": 0.099667901,
+  "pipeline_sec": 0.60933532,
+  "workers": [
+    {"id":0,"files":68,"bytes":29586009,"words":2205757,"errors":0,"compute_sec":0.286835342,"cpu_start":10,"cpu_end":11},
+    {"id":1,"files":68,"bytes":28913881,"words":2173176,"errors":0,"compute_sec":0.281228562,"cpu_start":21,"cpu_end":4},
+    {"id":2,"files":76,"bytes":27678782,"words":2072315,"errors":0,"compute_sec":0.285784151,"cpu_start":17,"cpu_end":12},
+    {"id":3,"files":8,"bytes":34217476,"words":2938547,"errors":0,"compute_sec":0.424814943,"cpu_start":25,"cpu_end":6},
+    {"id":4,"files":68,"bytes":27210311,"words":2005012,"errors":0,"compute_sec":0.296497874,"cpu_start":23,"cpu_end":0},
+    {"id":5,"files":72,"bytes":27034903,"words":2023049,"errors":0,"compute_sec":0.280598621,"cpu_start":19,"cpu_end":9},
+    {"id":6,"files":76,"bytes":26391876,"words":1994135,"errors":0,"compute_sec":0.289830107,"cpu_start":24,"cpu_end":14},
+    {"id":7,"files":76,"bytes":31695575,"words":2345944,"errors":0,"compute_sec":0.298464051,"cpu_start":7,"cpu_end":7}
+  ]
+}
+--------------------------------------------------------------------------
+Sorry!  You were supposed to get help about:
+    unavailable
+But I couldn't open the help file:
+    /usr/lib/x86_64-linux-gnu/pmix2/share/pmix/help-pcompress.txt: No such file or directory.  Sorry!
+--------------------------------------------------------------------------
+{
+  "schema_version": 1,
+  "paradigm": "MPI",
+  "requested_workers": 8,
+  "actual_workers": 8,
+  "schedule": "cyclic",
+  "chunk": 0,
+  "files": 512,
+  "bytes": 232728813,
+  "valid_words": 17757935,
+  "unique_words": 329336,
+  "scan_sec": 0.001988044,
+  "compute_sec": 0.633681529,
+  "aggregation_sec": 0.156518624,
+  "kernel_sec": 0.790200153,
+  "sort_export_sec": 0.086340737,
+  "pipeline_sec": 0.878528934,
+  "workers": [
+    {"id":0,"files":64,"bytes":19773591,"words":1503582,"errors":0,"compute_sec":0.194170101,"cpu_start":22,"cpu_end":4},
+    {"id":1,"files":64,"bytes":25619437,"words":1936763,"errors":0,"compute_sec":0.245477717,"cpu_start":8,"cpu_end":8},
+    {"id":2,"files":64,"bytes":25209852,"words":1883066,"errors":0,"compute_sec":0.266908614,"cpu_start":17,"cpu_end":12},
+    {"id":3,"files":64,"bytes":22384644,"words":1672579,"errors":0,"compute_sec":0.214177127,"cpu_start":24,"cpu_end":1},
+    {"id":4,"files":64,"bytes":54399585,"words":4464566,"errors":0,"compute_sec":0.633668229,"cpu_start":2,"cpu_end":2},
+    {"id":5,"files":64,"bytes":29585327,"words":2198758,"errors":0,"compute_sec":0.27220059,"cpu_start":18,"cpu_end":10},
+    {"id":6,"files":64,"bytes":27810938,"words":2066511,"errors":0,"compute_sec":0.256682043,"cpu_start":6,"cpu_end":6},
+    {"id":7,"files":64,"bytes":27945439,"words":2032110,"errors":0,"compute_sec":0.297010447,"cpu_start":26,"cpu_end":14}
+  ]
+}
+1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d  build/demo-presentasi/serial.tsv
+1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d  build/demo-presentasi/openmp.tsv
+1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d  build/demo-presentasi/mpi.tsv

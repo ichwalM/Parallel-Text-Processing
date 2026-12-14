@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "paradigm": "OpenMP",
+  "requested_workers": 1,
+  "actual_workers": 1,
+  "schedule": "dynamic",
+  "chunk": 4,
+  "files": 512,
+  "bytes": 232728813,
+  "valid_words": 17757935,
+  "unique_words": 329336,
+  "scan_sec": 0.002141128,
+  "compute_sec": 1.95818469,
+  "aggregation_sec": 2.59e-07,
+  "kernel_sec": 1.958184949,
+  "sort_export_sec": 0.094183006,
+  "pipeline_sec": 2.054509083,
+  "workers": [
+    {"id":0,"files":512,"bytes":232728813,"words":17757935,"errors":0,"compute_sec":1.956819401,"cpu_start":2,"cpu_end":6}
+  ]
+}

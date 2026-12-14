@@ -1,0 +1,24 @@
+{
+  "dataset": "/tmp/benchmark-smoke-hk295w_1",
+  "output": "/home/ichwal/Desktop/Komputasi-Pararel-2026/statistic/runs/smoke",
+  "scopes": [
+    "sample",
+    "full"
+  ],
+  "workers": [
+    1,
+    2
+  ],
+  "repeats": 2,
+  "warmups": 0,
+  "sample_files": 8,
+  "seed": 20261130,
+  "timeout": 1200,
+  "order": "randomized configurations within repetition; sequential execution; fixed seed",
+  "cache_policy": "No cache drop; one warmup per configuration; OS-managed cache; not guaranteed fully warm",
+  "mpi_binding": "--bind-to none; single host; --mca btl self,vader,tcp --mca pml ob1",
+  "omp_binding": "OMP_PROC_BIND=false, OMP_DYNAMIC=false",
+  "timing_primary": "kernel_sec = compute_sec + aggregation_sec; excludes scan and canonical export",
+  "timing_secondary": "pipeline_sec includes scan+kernel+canonical export; wall_sec includes launcher and process teardown",
+  "created_utc": "2026-11-30T00:31:36.039506+00:00"
+}

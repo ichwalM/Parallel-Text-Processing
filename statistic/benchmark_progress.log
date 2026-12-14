@@ -1,0 +1,320 @@
+make: Nothing to be done for 'all'.
+Manifest: 5000/28752 file
+Manifest: 10000/28752 file
+Manifest: 15000/28752 file
+Manifest: 20000/28752 file
+Manifest: 25000/28752 file
+[2026-11-30T08:32:13] START sample-serial-1-warmup-1
+  PASS kernel=2.1132s wall=2.2700s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:16] START sample-openmp-1-warmup-1
+  PASS kernel=2.0123s wall=2.1688s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:18] START sample-openmp-2-warmup-1
+  PASS kernel=1.0786s wall=1.2169s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:19] START sample-openmp-4-warmup-1
+  PASS kernel=0.5033s wall=0.6165s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:20] START sample-openmp-8-warmup-1
+  PASS kernel=0.4577s wall=0.6156s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:20] START sample-openmp-16-warmup-1
+  PASS kernel=0.4381s wall=0.6160s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:21] START sample-mpi-1-warmup-1
+  PASS kernel=1.8900s wall=3.9280s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:25] START sample-mpi-2-warmup-1
+  PASS kernel=1.1314s wall=1.6180s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:26] START sample-mpi-4-warmup-1
+  PASS kernel=0.7978s wall=1.3672s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:28] START sample-mpi-8-warmup-1
+  PASS kernel=0.7787s wall=1.4199s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:29] START sample-mpi-16-warmup-1
+  PASS kernel=0.9363s wall=1.6681s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:31] START sample-openmp-8-static-4-warmup-1
+  PASS kernel=0.5664s wall=0.7166s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:32] START sample-openmp-8-guided-4-warmup-1
+  PASS kernel=0.6333s wall=0.7656s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:32] START sample-openmp-8-dynamic-1-warmup-1
+  PASS kernel=0.4558s wall=0.6172s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:33] START sample-openmp-8-dynamic-16-warmup-1
+  PASS kernel=0.5339s wall=0.7155s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:34] START sample-mpi-4-run-1
+  PASS kernel=0.8157s wall=1.3674s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:35] START sample-openmp-4-run-1
+  PASS kernel=0.6048s wall=0.7656s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:36] START sample-openmp-8-static-4-run-1
+  PASS kernel=0.5499s wall=0.7158s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:37] START sample-openmp-8-dynamic-1-run-1
+  PASS kernel=0.4943s wall=0.6657s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:37] START sample-mpi-2-run-1
+  PASS kernel=1.2262s wall=1.7683s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:39] START sample-mpi-1-run-1
+  PASS kernel=1.6834s wall=3.6730s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:43] START sample-openmp-8-dynamic-16-run-1
+  PASS kernel=0.4423s wall=0.6174s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:43] START sample-openmp-1-run-1
+  PASS kernel=1.9375s wall=2.0696s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:45] START sample-openmp-8-run-1
+  PASS kernel=0.4298s wall=0.6160s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:46] START sample-mpi-16-run-1
+  PASS kernel=0.9664s wall=1.7177s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:48] START sample-openmp-16-run-1
+  PASS kernel=0.4380s wall=0.6154s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:48] START sample-serial-1-run-1
+  PASS kernel=1.8711s wall=2.0188s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:50] START sample-mpi-8-run-1
+  PASS kernel=0.7438s wall=1.3167s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:52] START sample-openmp-2-run-1
+  PASS kernel=0.9447s wall=1.0673s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:53] START sample-openmp-8-guided-4-run-1
+  PASS kernel=0.5398s wall=0.6664s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:53] START sample-mpi-2-run-2
+  PASS kernel=1.0925s wall=1.6187s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:55] START sample-openmp-2-run-2
+  PASS kernel=0.9472s wall=1.0673s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:56] START sample-openmp-8-dynamic-1-run-2
+  PASS kernel=0.4062s wall=0.5158s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:57] START sample-serial-1-run-2
+  PASS kernel=2.0000s wall=2.1697s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:32:59] START sample-openmp-8-guided-4-run-2
+  PASS kernel=0.5338s wall=0.6662s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:00] START sample-mpi-4-run-2
+  PASS kernel=0.8915s wall=3.7737s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:03] START sample-mpi-8-run-2
+  PASS kernel=0.7295s wall=1.3672s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:05] START sample-openmp-8-dynamic-16-run-2
+  PASS kernel=0.4310s wall=0.5655s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:05] START sample-openmp-8-run-2
+  PASS kernel=0.4389s wall=0.5660s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:06] START sample-mpi-1-run-2
+  PASS kernel=1.8937s wall=2.4216s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:08] START sample-openmp-16-run-2
+  PASS kernel=0.4564s wall=0.5658s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:09] START sample-openmp-4-run-2
+  PASS kernel=0.5587s wall=0.6660s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:10] START sample-mpi-16-run-2
+  PASS kernel=0.7218s wall=1.4676s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:11] START sample-openmp-8-static-4-run-2
+  PASS kernel=0.5614s wall=0.7160s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:12] START sample-openmp-1-run-2
+  PASS kernel=1.9582s wall=2.1193s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:14] START sample-mpi-2-run-3
+  PASS kernel=1.0768s wall=1.5685s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:15] START sample-openmp-8-dynamic-1-run-3
+  PASS kernel=0.4686s wall=0.6157s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:16] START sample-mpi-8-run-3
+  PASS kernel=0.7035s wall=1.3168s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:17] START sample-openmp-8-run-3
+  PASS kernel=0.4477s wall=0.5654s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:18] START sample-openmp-8-dynamic-16-run-3
+  PASS kernel=0.4790s wall=0.6159s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:19] START sample-serial-1-run-3
+  PASS kernel=1.7992s wall=1.9198s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:20] START sample-mpi-16-run-3
+  PASS kernel=0.6756s wall=4.0259s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:24] START sample-mpi-4-run-3
+  PASS kernel=0.8563s wall=1.4170s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:26] START sample-openmp-8-static-4-run-3
+  PASS kernel=0.6321s wall=0.7660s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:27] START sample-openmp-1-run-3
+  PASS kernel=1.9606s wall=2.1202s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:29] START sample-openmp-2-run-3
+  PASS kernel=0.9640s wall=1.1176s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:30] START sample-openmp-4-run-3
+  PASS kernel=0.5518s wall=0.6662s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:31] START sample-openmp-16-run-3
+  PASS kernel=0.4321s wall=0.5658s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:31] START sample-openmp-8-guided-4-run-3
+  PASS kernel=0.5259s wall=0.6661s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:32] START sample-mpi-1-run-3
+  PASS kernel=2.0808s wall=2.5701s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:34] START sample-openmp-4-run-4
+  PASS kernel=0.5679s wall=0.7158s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:35] START sample-openmp-8-dynamic-16-run-4
+  PASS kernel=0.5013s wall=0.6659s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:36] START sample-openmp-8-static-4-run-4
+  PASS kernel=0.5667s wall=0.7161s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:37] START sample-openmp-8-dynamic-1-run-4
+  PASS kernel=0.4482s wall=0.6158s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:37] START sample-mpi-1-run-4
+  PASS kernel=1.9224s wall=2.4202s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:40] START sample-serial-1-run-4
+  PASS kernel=1.7616s wall=1.9189s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:42] START sample-openmp-8-guided-4-run-4
+  PASS kernel=0.5293s wall=0.6657s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:42] START sample-openmp-2-run-4
+  PASS kernel=0.9660s wall=1.1169s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:43] START sample-openmp-16-run-4
+  PASS kernel=0.4744s wall=0.6158s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:44] START sample-mpi-4-run-4
+  PASS kernel=0.8136s wall=2.8723s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:47] START sample-mpi-2-run-4
+  PASS kernel=1.1143s wall=1.6181s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:48] START sample-openmp-8-run-4
+  PASS kernel=0.4520s wall=0.6155s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:49] START sample-mpi-16-run-4
+  PASS kernel=0.8967s wall=1.6176s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:51] START sample-mpi-8-run-4
+  PASS kernel=0.8844s wall=1.4675s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:52] START sample-openmp-1-run-4
+  PASS kernel=1.6868s wall=1.8186s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:54] START sample-openmp-8-run-5
+  PASS kernel=0.4369s wall=0.5656s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:55] START sample-mpi-8-run-5
+  PASS kernel=0.7318s wall=1.3174s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:56] START sample-openmp-16-run-5
+  PASS kernel=0.4709s wall=0.6160s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:56] START sample-serial-1-run-5
+  PASS kernel=1.9633s wall=2.1212s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:33:59] START sample-mpi-2-run-5
+  PASS kernel=1.1679s wall=1.6684s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:34:00] START sample-openmp-8-dynamic-1-run-5
+  PASS kernel=0.4340s wall=0.5659s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:34:01] START sample-openmp-8-guided-4-run-5
+  PASS kernel=0.5540s wall=0.7160s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:34:02] START sample-openmp-1-run-5
+  PASS kernel=1.8751s wall=2.0206s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:34:04] START sample-mpi-16-run-5
+  PASS kernel=0.6361s wall=2.8708s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:34:06] START sample-openmp-8-dynamic-16-run-5
+  PASS kernel=0.4310s wall=0.5655s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:34:07] START sample-openmp-2-run-5
+  PASS kernel=0.9859s wall=1.1176s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:34:08] START sample-openmp-8-static-4-run-5
+  PASS kernel=0.5673s wall=0.7160s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:34:09] START sample-mpi-1-run-5
+  PASS kernel=1.7757s wall=2.2699s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:34:11] START sample-openmp-4-run-5
+  PASS kernel=0.5021s wall=0.6154s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:34:12] START sample-mpi-4-run-5
+  PASS kernel=0.7727s wall=1.3174s hash=1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d
+[2026-11-30T08:34:13] START full-serial-1-warmup-1
+  PASS kernel=123.8252s wall=125.3599s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T08:36:19] START full-openmp-1-warmup-1
+  PASS kernel=131.9256s wall=133.5010s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T08:38:32] START full-openmp-2-warmup-1
+  PASS kernel=72.2830s wall=73.9992s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T08:39:46] START full-openmp-4-warmup-1
+  PASS kernel=37.5166s wall=39.2582s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T08:40:25] START full-openmp-8-warmup-1
+  PASS kernel=22.6172s wall=24.3226s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T08:40:50] START full-openmp-16-warmup-1
+  PASS kernel=14.9761s wall=17.1505s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T08:41:07] START full-mpi-1-warmup-1
+  PASS kernel=124.2585s wall=127.6488s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T08:43:15] START full-mpi-2-warmup-1
+  PASS kernel=64.9775s wall=68.5436s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T08:44:23] START full-mpi-4-warmup-1
+  PASS kernel=36.2225s wall=39.6234s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T08:45:03] START full-mpi-8-warmup-1
+  PASS kernel=22.7544s wall=26.4287s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T08:45:29] START full-mpi-16-warmup-1
+  PASS kernel=16.4254s wall=20.2079s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T08:45:49] START full-mpi-2-run-1
+  PASS kernel=67.2701s wall=71.7001s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T08:47:01] START full-openmp-8-run-1
+  PASS kernel=21.1689s wall=22.8186s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T08:47:24] START full-openmp-4-run-1
+  PASS kernel=36.1604s wall=37.7657s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T08:48:02] START full-openmp-1-run-1
+  PASS kernel=126.9275s wall=128.4574s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T08:50:10] START full-mpi-4-run-1
+  PASS kernel=36.4683s wall=39.8267s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T08:50:50] START full-mpi-1-run-1
+  PASS kernel=124.3598s wall=127.7503s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T08:52:58] START full-mpi-16-run-1
+  PASS kernel=16.3952s wall=20.1572s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T08:53:18] START full-openmp-16-run-1
+  PASS kernel=14.1776s wall=16.2556s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T08:53:34] START full-serial-1-run-1
+  PASS kernel=125.6593s wall=127.0941s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T08:55:42] START full-mpi-8-run-1
+  PASS kernel=22.8821s wall=26.5255s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T08:56:08] START full-openmp-2-run-1
+  PASS kernel=75.7460s wall=77.4522s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T08:57:26] START full-mpi-4-run-2
+  PASS kernel=42.8752s wall=46.4271s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T08:58:12] START full-openmp-8-run-2
+  PASS kernel=22.1403s wall=24.2723s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T08:58:36] START full-serial-1-run-2
+  PASS kernel=124.9726s wall=126.4882s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:00:43] START full-mpi-1-run-2
+  PASS kernel=125.7159s wall=128.9994s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:02:52] START full-mpi-2-run-2
+  PASS kernel=63.8038s wall=67.1469s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:03:59] START full-openmp-16-run-2
+  PASS kernel=13.7348s wall=15.6487s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:04:15] START full-openmp-2-run-2
+  PASS kernel=64.1040s wall=65.5355s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:05:20] START full-mpi-8-run-2
+  PASS kernel=22.6755s wall=26.2308s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:05:47] START full-openmp-1-run-2
+  PASS kernel=122.1054s wall=123.5992s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:07:50] START full-openmp-4-run-2
+  PASS kernel=35.0379s wall=36.7584s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:08:27] START full-mpi-16-run-2
+  PASS kernel=16.3018s wall=20.0082s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:08:47] START full-openmp-2-run-3
+  PASS kernel=63.7850s wall=65.4931s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:09:52] START full-mpi-8-run-3
+  PASS kernel=22.7236s wall=26.3341s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:10:19] START full-openmp-8-run-3
+  PASS kernel=21.0121s wall=22.6179s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:10:41] START full-mpi-2-run-3
+  PASS kernel=65.0100s wall=68.2871s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:11:50] START full-serial-1-run-3
+  PASS kernel=121.2608s wall=122.8355s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:13:53] START full-mpi-4-run-3
+  PASS kernel=36.7779s wall=40.4229s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:14:33] START full-mpi-16-run-3
+  PASS kernel=16.2011s wall=20.0064s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:14:53] START full-openmp-16-run-3
+  PASS kernel=13.8017s wall=15.7504s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:15:09] START full-mpi-1-run-3
+  PASS kernel=123.9204s wall=127.3137s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:17:16] START full-openmp-4-run-3
+  PASS kernel=35.6080s wall=37.2164s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:17:53] START full-openmp-1-run-3
+  PASS kernel=129.9097s wall=131.5184s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:20:05] START full-mpi-1-run-4
+  PASS kernel=132.3589s wall=135.7839s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:22:21] START full-openmp-4-run-4
+  PASS kernel=35.4399s wall=37.1116s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:22:58] START full-openmp-16-run-4
+  PASS kernel=14.1349s wall=16.1988s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:23:14] START full-openmp-2-run-4
+  PASS kernel=65.3980s wall=66.8925s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:24:21] START full-serial-1-run-4
+  PASS kernel=122.3728s wall=123.8016s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:26:25] START full-mpi-16-run-4
+  PASS kernel=16.2916s wall=20.0572s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:26:45] START full-mpi-2-run-4
+  PASS kernel=61.5855s wall=63.3845s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:27:48] START full-mpi-4-run-4
+  PASS kernel=34.6162s wall=38.0783s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:28:27] START full-mpi-8-run-4
+  PASS kernel=22.3486s wall=25.9350s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:28:52] START full-openmp-8-run-4
+  PASS kernel=21.4828s wall=23.4233s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:29:16] START full-openmp-1-run-4
+  PASS kernel=122.1593s wall=123.5666s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:31:20] START full-mpi-16-run-5
+  PASS kernel=16.3373s wall=20.1085s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:31:40] START full-mpi-1-run-5
+  PASS kernel=119.7437s wall=124.1680s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:33:44] START full-mpi-2-run-5
+  PASS kernel=61.5285s wall=64.9027s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:34:49] START full-openmp-1-run-5
+  PASS kernel=120.6684s wall=122.1364s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:36:51] START full-openmp-4-run-5
+  PASS kernel=34.4529s wall=36.1121s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:37:27] START full-mpi-8-run-5
+  PASS kernel=22.7224s wall=26.1822s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:37:53] START full-mpi-4-run-5
+  PASS kernel=35.2485s wall=38.6824s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:38:32] START full-openmp-16-run-5
+  PASS kernel=13.8777s wall=15.5539s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:38:48] START full-serial-1-run-5
+  PASS kernel=118.6168s wall=120.1061s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:40:48] START full-openmp-8-run-5
+  PASS kernel=20.6496s wall=22.3816s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+[2026-11-30T09:41:10] START full-openmp-2-run-5
+  PASS kernel=62.5268s wall=64.0486s hash=ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab
+Memverifikasi ulang seluruh hash input...
+COMPLETE /home/ichwal/Desktop/Komputasi-Pararel-2026/statistic/runs/2026-11-30-pg19

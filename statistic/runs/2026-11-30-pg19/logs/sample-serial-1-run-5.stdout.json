@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "paradigm": "Serial",
+  "requested_workers": 1,
+  "actual_workers": 1,
+  "schedule": "serial",
+  "chunk": 0,
+  "files": 512,
+  "bytes": 232728813,
+  "valid_words": 17757935,
+  "unique_words": 329336,
+  "scan_sec": 0.002677227,
+  "compute_sec": 1.963312338,
+  "aggregation_sec": 0,
+  "kernel_sec": 1.963312338,
+  "sort_export_sec": 0.094909388,
+  "pipeline_sec": 2.060898953,
+  "workers": [
+    {"id":0,"files":512,"bytes":232728813,"words":17757935,"errors":0,"compute_sec":1.963312338,"cpu_start":25,"cpu_end":6}
+  ]
+}

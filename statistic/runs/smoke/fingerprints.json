@@ -1,0 +1,14 @@
+{
+  "src/mpi_wordcount.cpp": "3347b59c89460b0097fde7b4bb31a00afe359ba38cf4b891f2ff893bb35bbcec",
+  "src/openmp.cpp": "30f7a4b9d163ecd5111ff138ddb4dda7b461e59e8aab636bcd3e2732ddf709ba",
+  "src/serial.cpp": "c3745f9ad8fd77289415e8f8ac4e48e52f1f2d1232a9cec8cc09180415c28e99",
+  "src/wordcount.hpp": "7da4aa7ce23eb4aa6d0f16216bb12ca095f8ed4d535fdcccc97bf38cdd2aeea8",
+  "Makefile": "c5cebb509b4ca4540e01528be0a954d91e5822dbfff3e6e75cfc5ab5fe9e68fb",
+  "scripts/benchmark.py": "f77e3dbc5b5303e17f12ad5bda3ea84642f48cc062f502e17f71600bfb7d08f4",
+  "scripts/analyze_results.py": "59e7a0d9ad814dea20a73ec37661648540762adb39f3a37e030323fd1d642a51",
+  "scripts/verify_artifacts.py": "a89bc33627bfd42431f85b5a4fdc6d6a91d1e2b1cb5c9f973880a397a89c80cf",
+  "tests/test_wordcount.py": "35f6faa48340b0083c508877657b069f902e65bdcb4c62a8d6a4250e2afabb31",
+  "build/serial": "e3f9218e35e25e04f27380686d0e4eabcf95249172e29901cae8141c6e6c5c3b",
+  "build/openmp": "4b85ec3b3344e058b12bfc2409a3a3cf21909bcdaacf2c54001b370983ed81b4",
+  "build/mpi_wordcount": "f37c99f7b0b091f8bf9fa1d104acb09877c6e4a3077b5131415eece3fea967a1"
+}

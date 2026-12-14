@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "paradigm": "OpenMP",
+  "requested_workers": 2,
+  "actual_workers": 2,
+  "schedule": "dynamic",
+  "chunk": 4,
+  "files": 28752,
+  "bytes": 11737206770,
+  "valid_words": 880026908,
+  "unique_words": 2576276,
+  "scan_sec": 0.045560945,
+  "compute_sec": 63.201700299,
+  "aggregation_sec": 0.583266974,
+  "kernel_sec": 63.784967273,
+  "sort_export_sec": 1.105055515,
+  "pipeline_sec": 64.935583733,
+  "workers": [
+    {"id":0,"files":14232,"bytes":5800572214,"words":434817744,"errors":0,"compute_sec":63.201162278,"cpu_start":4,"cpu_end":7},
+    {"id":1,"files":14520,"bytes":5936634556,"words":445209164,"errors":0,"compute_sec":63.19451106,"cpu_start":27,"cpu_end":0}
+  ]
+}

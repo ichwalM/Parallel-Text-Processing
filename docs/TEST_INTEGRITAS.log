@@ -1,0 +1,10 @@
+test_changed_reference_rejected (__main__.EvidenceTest.test_changed_reference_rejected) ... ok
+test_complete_package_passes (__main__.EvidenceTest.test_complete_package_passes) ... ok
+test_incomplete_run_rejected (__main__.EvidenceTest.test_incomplete_run_rejected) ... ok
+test_mismatched_run_digest_rejected_after_rehash (__main__.EvidenceTest.test_mismatched_run_digest_rejected_after_rehash) ... ok
+test_missing_repetition_rejected_after_rehash (__main__.EvidenceTest.test_missing_repetition_rejected_after_rehash) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.074s
+
+OK

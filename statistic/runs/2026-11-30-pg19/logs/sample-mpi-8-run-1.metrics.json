@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "paradigm": "MPI",
+  "requested_workers": 8,
+  "actual_workers": 8,
+  "schedule": "cyclic",
+  "chunk": 0,
+  "files": 512,
+  "bytes": 232728813,
+  "valid_words": 17757935,
+  "unique_words": 329336,
+  "scan_sec": 0.002573458,
+  "compute_sec": 0.608546073,
+  "aggregation_sec": 0.135237703,
+  "kernel_sec": 0.743783776,
+  "sort_export_sec": 0.077952563,
+  "pipeline_sec": 0.824309797,
+  "workers": [
+    {"id":0,"files":64,"bytes":19773591,"words":1503582,"errors":0,"compute_sec":0.174666262,"cpu_start":4,"cpu_end":5},
+    {"id":1,"files":64,"bytes":25619437,"words":1936763,"errors":0,"compute_sec":0.275180739,"cpu_start":21,"cpu_end":0},
+    {"id":2,"files":64,"bytes":25209852,"words":1883066,"errors":0,"compute_sec":0.24812024,"cpu_start":26,"cpu_end":8},
+    {"id":3,"files":64,"bytes":22384644,"words":1672579,"errors":0,"compute_sec":0.196265859,"cpu_start":10,"cpu_end":10},
+    {"id":4,"files":64,"bytes":54399585,"words":4464566,"errors":0,"compute_sec":0.608525496,"cpu_start":22,"cpu_end":12},
+    {"id":5,"files":64,"bytes":29585327,"words":2198758,"errors":0,"compute_sec":0.28345926,"cpu_start":2,"cpu_end":2},
+    {"id":6,"files":64,"bytes":27810938,"words":2066511,"errors":0,"compute_sec":0.256778793,"cpu_start":23,"cpu_end":14},
+    {"id":7,"files":64,"bytes":27945439,"words":2032110,"errors":0,"compute_sec":0.257265,"cpu_start":20,"cpu_end":6}
+  ]
+}

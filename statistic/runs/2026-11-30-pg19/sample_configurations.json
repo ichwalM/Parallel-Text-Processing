@@ -1,0 +1,107 @@
+[
+  {
+    "id": "serial-1",
+    "paradigm": "Serial",
+    "workers": 1,
+    "schedule": "serial",
+    "chunk": 0
+  },
+  {
+    "id": "openmp-1",
+    "paradigm": "OpenMP",
+    "workers": 1,
+    "schedule": "dynamic",
+    "chunk": 4
+  },
+  {
+    "id": "openmp-2",
+    "paradigm": "OpenMP",
+    "workers": 2,
+    "schedule": "dynamic",
+    "chunk": 4
+  },
+  {
+    "id": "openmp-4",
+    "paradigm": "OpenMP",
+    "workers": 4,
+    "schedule": "dynamic",
+    "chunk": 4
+  },
+  {
+    "id": "openmp-8",
+    "paradigm": "OpenMP",
+    "workers": 8,
+    "schedule": "dynamic",
+    "chunk": 4
+  },
+  {
+    "id": "openmp-16",
+    "paradigm": "OpenMP",
+    "workers": 16,
+    "schedule": "dynamic",
+    "chunk": 4
+  },
+  {
+    "id": "mpi-1",
+    "paradigm": "MPI",
+    "workers": 1,
+    "schedule": "cyclic",
+    "chunk": 0
+  },
+  {
+    "id": "mpi-2",
+    "paradigm": "MPI",
+    "workers": 2,
+    "schedule": "cyclic",
+    "chunk": 0
+  },
+  {
+    "id": "mpi-4",
+    "paradigm": "MPI",
+    "workers": 4,
+    "schedule": "cyclic",
+    "chunk": 0
+  },
+  {
+    "id": "mpi-8",
+    "paradigm": "MPI",
+    "workers": 8,
+    "schedule": "cyclic",
+    "chunk": 0
+  },
+  {
+    "id": "mpi-16",
+    "paradigm": "MPI",
+    "workers": 16,
+    "schedule": "cyclic",
+    "chunk": 0
+  },
+  {
+    "id": "openmp-8-static-4",
+    "paradigm": "OpenMP",
+    "workers": 8,
+    "schedule": "static",
+    "chunk": 4
+  },
+  {
+    "id": "openmp-8-guided-4",
+    "paradigm": "OpenMP",
+    "workers": 8,
+    "schedule": "guided",
+    "chunk": 4
+  },
+  {
+    "id": "openmp-8-dynamic-1",
+    "paradigm": "OpenMP",
+    "workers": 8,
+    "schedule": "dynamic",
+    "chunk": 1
+  },
+  {
+    "id": "openmp-8-dynamic-16",
+    "paradigm": "OpenMP",
+    "workers": 8,
+    "schedule": "dynamic",
+    "chunk": 16
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "files": 20,
+  "bytes": 6720,
+  "min_bytes": 32,
+  "max_bytes": 640,
+  "mean_bytes": 336,
+  "median_bytes": 336.0,
+  "std_bytes": 184.52100151473275,
+  "cv": 0.5491696473652761,
+  "manifest_sha256": "5d7457cf6f3d9e23cd11ccb5bf96bdeaf3f0763538ccef6a47798c8bf54698fe"
+}

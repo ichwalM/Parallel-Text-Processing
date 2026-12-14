@@ -1,0 +1,9 @@
+python3 tests/test_wordcount.py
+test_invalid_input_rejected (__main__.WordCountTest.test_invalid_input_rejected) ... ok
+test_oracle_and_all_frequencies (__main__.WordCountTest.test_oracle_and_all_frequencies) ... ok
+test_read_failure_rejected (__main__.WordCountTest.test_read_failure_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.683s
+
+OK

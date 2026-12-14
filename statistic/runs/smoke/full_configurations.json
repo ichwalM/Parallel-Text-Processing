@@ -1,0 +1,37 @@
+[
+  {
+    "id": "serial-1",
+    "paradigm": "Serial",
+    "workers": 1,
+    "schedule": "serial",
+    "chunk": 0
+  },
+  {
+    "id": "openmp-1",
+    "paradigm": "OpenMP",
+    "workers": 1,
+    "schedule": "dynamic",
+    "chunk": 4
+  },
+  {
+    "id": "openmp-2",
+    "paradigm": "OpenMP",
+    "workers": 2,
+    "schedule": "dynamic",
+    "chunk": 4
+  },
+  {
+    "id": "mpi-1",
+    "paradigm": "MPI",
+    "workers": 1,
+    "schedule": "cyclic",
+    "chunk": 0
+  },
+  {
+    "id": "mpi-2",
+    "paradigm": "MPI",
+    "workers": 2,
+    "schedule": "cyclic",
+    "chunk": 0
+  }
+]

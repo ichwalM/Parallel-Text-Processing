@@ -1,0 +1,23 @@
+	Command being timed: "mpirun --host localhost:4 --bind-to none --mca pml ob1 -np 4 /home/ichwal/Desktop/Komputasi-Pararel-2026/build/mpi_wordcount /home/ichwal/Desktop/Komputasi-Pararel-2026/Dataset/pg19_all --counts /home/ichwal/Desktop/Komputasi-Pararel-2026/statistic/runs/2026-11-30-pg19/logs/full-mpi-4-warmup-1.counts.tsv --metrics /home/ichwal/Desktop/Komputasi-Pararel-2026/statistic/runs/2026-11-30-pg19/logs/full-mpi-4-warmup-1.metrics.json"
+	User time (seconds): 129.36
+	System time (seconds): 4.45
+	Percent of CPU this job got: 338%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:39.59
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 280932
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6
+	Minor (reclaiming a frame) page faults: 223247
+	Voluntary context switches: 123107
+	Involuntary context switches: 2537
+	Swaps: 0
+	File system inputs: 21469232
+	File system outputs: 58448
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

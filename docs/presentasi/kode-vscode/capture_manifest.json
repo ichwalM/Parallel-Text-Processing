@@ -1,0 +1,98 @@
+[
+  {
+    "image": "01-tokenisasi.png",
+    "source": "src/wordcount.hpp",
+    "requested_first_line": 91,
+    "title": "Tokenisasi dan filter kata",
+    "caption": "Aturan bersama: ASCII, lowercase, minimal 3 huruf, dan stopwords.",
+    "source_sha256": "7da4aa7ce23eb4aa6d0f16216bb12ca095f8ed4d535fdcccc97bf38cdd2aeea8",
+    "image_sha256": "3249cc1ea65f4042ab6c08fc704fcd554b872588883f87ded2ea14ff09f27250",
+    "capture_method": "PIL.ImageGrab of real VS Code X11 window",
+    "capture_rectangle": [
+      40,
+      50,
+      1854,
+      808
+    ]
+  },
+  {
+    "image": "02-serial.png",
+    "source": "src/serial.cpp",
+    "requested_first_line": 3,
+    "title": "Serial: baseline satu alur",
+    "caption": "Satu worker dan satu map; file diproses berurutan.",
+    "source_sha256": "c3745f9ad8fd77289415e8f8ac4e48e52f1f2d1232a9cec8cc09180415c28e99",
+    "image_sha256": "95111a819220a316ba3b32366c5a9529ed36994d43d3a1fbe6c7ce5f19bca22e",
+    "capture_method": "PIL.ImageGrab of real VS Code X11 window",
+    "capture_rectangle": [
+      40,
+      50,
+      1854,
+      808
+    ]
+  },
+  {
+    "image": "03-openmp-parallel.png",
+    "source": "src/openmp.cpp",
+    "requested_first_line": 17,
+    "title": "OpenMP: thread dan map lokal",
+    "caption": "schedule(runtime) membagi loop; setiap thread menulis ke maps[tid].",
+    "source_sha256": "30f7a4b9d163ecd5111ff138ddb4dda7b461e59e8aab636bcd3e2732ddf709ba",
+    "image_sha256": "0d825075a64a58b27434a8a117cdefeddca892de0ebe9df7daa45bfe70485c87",
+    "capture_method": "PIL.ImageGrab of real VS Code X11 window",
+    "capture_rectangle": [
+      40,
+      50,
+      1854,
+      808
+    ]
+  },
+  {
+    "image": "04-openmp-merge.png",
+    "source": "src/openmp.cpp",
+    "requested_first_line": 32,
+    "title": "OpenMP: merge setelah region paralel",
+    "caption": "Map pertama dipindah; map thread lainnya diakumulasi secara sekuensial.",
+    "source_sha256": "30f7a4b9d163ecd5111ff138ddb4dda7b461e59e8aab636bcd3e2732ddf709ba",
+    "image_sha256": "2ce082acfc18b3216083e3ddbb50d43a903e6f75c8554846bc99bfbee0ddac44",
+    "capture_method": "PIL.ImageGrab of real VS Code X11 window",
+    "capture_rectangle": [
+      40,
+      50,
+      1854,
+      808
+    ]
+  },
+  {
+    "image": "05-mpi-cyclic.png",
+    "source": "src/mpi_wordcount.cpp",
+    "requested_first_line": 43,
+    "title": "MPI: pembagian file secara siklik",
+    "caption": "Rank r memproses indeks r, r+p, r+2p; barrier menutup fase compute.",
+    "source_sha256": "3347b59c89460b0097fde7b4bb31a00afe359ba38cf4b891f2ff893bb35bbcec",
+    "image_sha256": "6af404139b6d3303a97c94ab8e3bf203a2edaf32e36c3a79b94fa6feaaca098e",
+    "capture_method": "PIL.ImageGrab of real VS Code X11 window",
+    "capture_rectangle": [
+      40,
+      50,
+      1854,
+      808
+    ]
+  },
+  {
+    "image": "06-mpi-aggregation.png",
+    "source": "src/mpi_wordcount.cpp",
+    "requested_first_line": 59,
+    "title": "MPI: penggabungan hasil di rank 0",
+    "caption": "Rank lain menyerialisasi map dan mengirim payload; rank 0 menerima dan merge.",
+    "source_sha256": "3347b59c89460b0097fde7b4bb31a00afe359ba38cf4b891f2ff893bb35bbcec",
+    "image_sha256": "990cf3aac124a44c3e3da0db2343880ecb9510cef0febee93bb098e791899e0d",
+    "capture_method": "PIL.ImageGrab of real VS Code X11 window",
+    "capture_rectangle": [
+      40,
+      50,
+      1854,
+      808
+    ]
+  }
+]

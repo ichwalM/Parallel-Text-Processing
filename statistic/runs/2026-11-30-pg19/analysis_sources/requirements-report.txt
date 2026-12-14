@@ -1,0 +1,2 @@
+# Konversi draft Markdown ke Word; terpisah dari toolchain benchmark.
+python-docx==1.2.0

@@ -1,0 +1,20 @@
+{
+  "sample": {
+    "files": 512,
+    "bytes": 232728813,
+    "valid_words": 17757935,
+    "counts_sha256": "1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d",
+    "reference": "sample_reference_counts.tsv",
+    "manifest_sha256": "d6614d1328504a1ca9666cd37f6c3712c544dc7a6361720f103aea1cdeef917e",
+    "runs": 90
+  },
+  "full": {
+    "files": 28752,
+    "bytes": 11737206770,
+    "valid_words": 880026908,
+    "counts_sha256": "ff52a8d8b14fd7b2fdabc19d943341e1b7b018619e2eb7231bf5e7d2b58747ab",
+    "reference": "full_reference_counts.tsv",
+    "manifest_sha256": "930fb42f47857ba02e26fdbe5eacf48d69bcaf3932315ee036d62ce645832fe0",
+    "runs": 66
+  }
+}

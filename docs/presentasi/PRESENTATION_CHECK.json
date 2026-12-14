@@ -1,0 +1,20 @@
+{
+  "slides": 28,
+  "pdf_pages": 28,
+  "all_text_rendered": true,
+  "shapes_within_slide": true,
+  "speaker_notes_all_slides": true,
+  "visual_review": "28-slide preview rendered; new code slides inspected separately",
+  "evidence_verifier": "PASS: 156 executions; 681 artifacts",
+  "make_test": "PASS: 3 test methods, including 13 oracle configurations",
+  "demo_sample": "PASS: Serial, OpenMP 8, MPI 8 counts match recorded sample reference",
+  "demo_counts_sha256": "1bfd761cb9209b7ed5eb42934c76fda95894923892d92c6727ca26e75264567d",
+  "notes_match_script": true,
+  "visible_slide_xml_unchanged": true,
+  "script_docx": true,
+  "readable_script_all_slides": true,
+  "slide_count": 28,
+  "authentic_vscode_screenshots": 6,
+  "embedded_screenshots_byte_identical": true,
+  "captured_sources_match_tested_snapshot": true
+}

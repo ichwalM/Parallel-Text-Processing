@@ -1,0 +1,7 @@
+{
+  "numpy": "2.5.2",
+  "matplotlib": "3.11.2",
+  "backend": "Agg",
+  "zero_byte_files": 0,
+  "source": "dataset_manifest.jsonl and full_reference_counts.tsv"
+}

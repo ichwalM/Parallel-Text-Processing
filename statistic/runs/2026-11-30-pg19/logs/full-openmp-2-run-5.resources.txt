@@ -1,0 +1,23 @@
+	Command being timed: "/home/ichwal/Desktop/Komputasi-Pararel-2026/build/openmp /home/ichwal/Desktop/Komputasi-Pararel-2026/Dataset/pg19_all 2 --schedule dynamic --chunk 4 --counts /home/ichwal/Desktop/Komputasi-Pararel-2026/statistic/runs/2026-11-30-pg19/logs/full-openmp-2-run-5.counts.tsv --metrics /home/ichwal/Desktop/Komputasi-Pararel-2026/statistic/runs/2026-11-30-pg19/logs/full-openmp-2-run-5.metrics.json"
+	User time (seconds): 110.99
+	System time (seconds): 3.51
+	Percent of CPU this job got: 178%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:04.02
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 345236
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 109406
+	Voluntary context switches: 79780
+	Involuntary context switches: 1769
+	Swaps: 0
+	File system inputs: 20009952
+	File system outputs: 58200
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

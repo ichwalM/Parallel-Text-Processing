@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "paradigm": "MPI",
+  "requested_workers": 1,
+  "actual_workers": 1,
+  "schedule": "cyclic",
+  "chunk": 0,
+  "files": 20,
+  "bytes": 6720,
+  "valid_words": 1050,
+  "unique_words": 4,
+  "scan_sec": 3.9038e-05,
+  "compute_sec": 0.000448967,
+  "aggregation_sec": 3.253e-06,
+  "kernel_sec": 0.00045222,
+  "sort_export_sec": 4.0519e-05,
+  "pipeline_sec": 0.000531777,
+  "workers": [
+    {"id":0,"files":20,"bytes":6720,"words":1050,"errors":0,"compute_sec":0.000448743,"cpu_start":4,"cpu_end":4}
+  ]
+}
