@@ -100,7 +100,8 @@ takeaway(s,'MPI memakai memori per proses; eksperimen tetap berjalan di localhos
 # Authentic screenshots captured from original source files in VS Code.
 captures=json.loads((OUT/'kode-vscode/capture_manifest.json').read_text())
 for item in captures:
- source_path=ROOT/item['source']
+ # Screenshots document the tested version retained in source_snapshot.
+ source_path=ROOT/item.get('source_snapshot', item['source'])
  assert hashlib.sha256(source_path.read_bytes()).hexdigest()==item['source_sha256'], 'Recapture changed source'
  screenshot=OUT/'kode-vscode'/item['image']
  assert hashlib.sha256(screenshot.read_bytes()).hexdigest()==item['image_sha256']

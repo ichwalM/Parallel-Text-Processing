@@ -2,6 +2,7 @@
 
 | Dokumen | Kegunaan |
 |---|---|
+| [Cara menjalankan Serial, OpenMP, dan MPI](CARA_MENJALANKAN.md) | Kompilasi C++, perintah executable langsung, contoh input kecil, dan ekspor hasil |
 | [Dokumentasi seluruh fungsi C++](kode/DOKUMENTASI_SOURCE.md) dan [Word](kode/DOKUMENTASI_SOURCE.docx) | Parameter, keluaran, alur, error, kode asli, dan penjelasan presentasi untuk 13 fungsi dan 3 lambda |
 | [Presentasi terbaru](presentasi/README.md) | PPTX 28 slide, screenshot kode asli VS Code, PDF, dan naskah presenter lengkap |
 | [LAPORAN_DRAFT.docx](LAPORAN_DRAFT.docx) | Draft Word yang dapat diedit setelah eksperimen lengkap selesai |

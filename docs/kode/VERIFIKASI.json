@@ -1,4 +1,10 @@
 {
+  "code_tokens_match_benchmark_snapshot": {
+    "src/wordcount.hpp": true,
+    "src/serial.cpp": true,
+    "src/openmp.cpp": true,
+    "src/mpi_wordcount.cpp": true
+  },
   "named_functions": 13,
   "lambdas": 3,
   "source_files": 4,
@@ -9,19 +15,16 @@
   "html_and_word_snippets_verified": true,
   "word_presenter_explanations_verified": true,
   "source_sha256": {
-    "src/wordcount.hpp": "7da4aa7ce23eb4aa6d0f16216bb12ca095f8ed4d535fdcccc97bf38cdd2aeea8",
-    "src/serial.cpp": "c3745f9ad8fd77289415e8f8ac4e48e52f1f2d1232a9cec8cc09180415c28e99",
-    "src/openmp.cpp": "30f7a4b9d163ecd5111ff138ddb4dda7b461e59e8aab636bcd3e2732ddf709ba",
-    "src/mpi_wordcount.cpp": "3347b59c89460b0097fde7b4bb31a00afe359ba38cf4b891f2ff893bb35bbcec"
+    "src/wordcount.hpp": "0c3b72286201e8f6f393433caefe2a828b833b404c59cc2ef4bbadbcc458fc70",
+    "src/serial.cpp": "1bdf64a49326ff6249c5c3f518a733d6efc5553b55b72eeaf148942800bf9e70",
+    "src/openmp.cpp": "ddd471960bb10d93cc41c33329d8353780ca1ea02ead5be7122b039881395389",
+    "src/mpi_wordcount.cpp": "f06e37e975828fdf851fbba0a7691caf163e8d3e7624bba886cc16ea67aa5413"
   },
   "matches_benchmark_snapshot": {
-    "src/wordcount.hpp": true,
-    "src/serial.cpp": true,
-    "src/openmp.cpp": true,
-    "src/mpi_wordcount.cpp": true
+    "src/wordcount.hpp": false,
+    "src/serial.cpp": false,
+    "src/openmp.cpp": false,
+    "src/mpi_wordcount.cpp": false
   },
-  "scope": "All C++ application code in src/. Python scripts and tests are supporting tools, not part of this function inventory.",
-  "browser_render_review": true,
-  "search_filter_verified": true,
-  "mobile_no_page_overflow": true
+  "scope": "All C++ application code in src/. Python scripts and tests are supporting tools, not part of this function inventory."
 }

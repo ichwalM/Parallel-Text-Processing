@@ -3,6 +3,7 @@
 #include <sstream>
 
 // Transfer payload dalam potongan; ukuran pesan tidak diturunkan langsung ke int.
+// Mengirim payload teks ke rank 0: panjang uint64_t, lalu potongan data maksimal 64 MiB.
 static void send_payload(const std::string& payload) {
     uint64_t n = payload.size();
     MPI_Send(&n, 1, MPI_UINT64_T, 0, 0, MPI_COMM_WORLD);
@@ -12,6 +13,7 @@ static void send_payload(const std::string& payload) {
         offset += chunk;
     }
 }
+// Menerima payload dari rank sumber dan menambahkan frekuensinya ke counts milik rank 0.
 static void receive_merge(int rank, wc::Counts& counts) {
     uint64_t n = 0;
     MPI_Recv(&n, 1, MPI_UINT64_T, rank, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
@@ -27,6 +29,8 @@ static void receive_merge(int rank, wc::Counts& counts) {
     while (in >> word >> count) counts[word] += count;
     if (!in.eof()) throw std::runtime_error("Payload MPI tidak valid");
 }
+// Membagi indeks file secara siklik per rank, lalu menggabungkan hasil di rank 0.
+// Argumen: [direktori] dan opsi ekspor; jumlah proses ditentukan oleh mpirun -np N.
 int main(int argc, char** argv) {
     MPI_Init(&argc, &argv);
     int rank = 0, size = 1;

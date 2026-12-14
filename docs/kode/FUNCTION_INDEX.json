@@ -27,11 +27,11 @@
     "cost": "Waktu dan memori tambahan O(1).",
     "spoken": "Fungsi seconds mengubah selisih waktu menjadi detik. Sumber waktunya adalah steady clock, sehingga pengukuran durasi tidak mengikuti perubahan jam kalender.",
     "code": "inline double seconds(Clock::time_point a, Clock::time_point b) {\n    return std::chrono::duration<double>(b - a).count();\n}",
-    "line_start": 20,
-    "line_end": 22,
+    "line_start": 21,
+    "line_end": 23,
     "anchor": "function-wc-seconds",
     "signature": "inline double seconds(Clock::time_point a, Clock::time_point b)",
-    "source_sha256": "7da4aa7ce23eb4aa6d0f16216bb12ca095f8ed4d535fdcccc97bf38cdd2aeea8"
+    "source_sha256": "0c3b72286201e8f6f393433caefe2a828b833b404c59cc2ef4bbadbcc458fc70"
   },
   {
     "id": "wc::options",
@@ -69,11 +69,11 @@
     "cost": "Lintasan utama linear terhadap banyak argumen dan panjang string/path; Options menyimpan salinan string/path.",
     "spoken": "Fungsi options membaca lokasi dataset dan opsi ekspor. Khusus OpenMP, fungsi ini juga membaca jumlah thread dan scheduling. MPI memperoleh jumlah proses dari mpirun, bukan dari argumen worker OpenMP.",
     "code": "inline Options options(int argc, char** argv, bool openmp = false) {\n    Options o;\n    int i = 1;\n    if (i < argc && std::string(argv[i]).rfind(\"--\", 0) != 0) o.directory = argv[i++];\n    if (openmp && i < argc && std::string(argv[i]).rfind(\"--\", 0) != 0) o.workers = std::stoi(argv[i++]);\n    while (i < argc) {\n        std::string key = argv[i++];\n        if (i == argc) throw std::runtime_error(\"Nilai opsi tidak tersedia: \" + key);\n        std::string value = argv[i++];\n        if (key == \"--counts\") o.counts_path = value;\n        else if (key == \"--metrics\") o.metrics_path = value;\n        else if (key == \"--schedule\" && openmp) o.schedule = value;\n        else if (key == \"--chunk\" && openmp) o.chunk = std::stoi(value);\n        else throw std::runtime_error(\"Opsi tidak dikenal: \" + key);\n    }\n    if (o.workers < 1 || o.chunk < 1) throw std::runtime_error(\"Worker/chunk harus positif\");\n    if (o.schedule != \"dynamic\" && o.schedule != \"static\" && o.schedule != \"guided\")\n        throw std::runtime_error(\"Schedule harus static, dynamic, atau guided\");\n    if (!o.counts_path.empty() && !o.metrics_path.empty() &&\n        fs::absolute(o.counts_path).lexically_normal() == fs::absolute(o.metrics_path).lexically_normal())\n        throw std::runtime_error(\"Berkas counts dan metrics harus berbeda\");\n    return o;\n}",
-    "line_start": 46,
-    "line_end": 68,
+    "line_start": 50,
+    "line_end": 72,
     "anchor": "function-wc-options",
     "signature": "inline Options options(int argc, char** argv, bool openmp = false)",
-    "source_sha256": "7da4aa7ce23eb4aa6d0f16216bb12ca095f8ed4d535fdcccc97bf38cdd2aeea8"
+    "source_sha256": "0c3b72286201e8f6f393433caefe2a828b833b404c59cc2ef4bbadbcc458fc70"
   },
   {
     "id": "wc::discover",
@@ -99,11 +99,11 @@
     "cost": "Penelusuran O(D), penyortiran O(F log F) perbandingan path, memori O(F) path; D jumlah entry direktori dan F jumlah file terpilih.",
     "spoken": "Discover membentuk daftar file yang akan diproses. Pengurutan penting agar pembagian file mengikuti urutan yang konsisten, terutama pada MPI yang membagi indeks secara siklik.",
     "code": "inline std::vector<fs::path> discover(const fs::path& dir) {\n    std::vector<fs::path> files;\n    for (const auto& e : fs::recursive_directory_iterator(dir))\n        if (e.is_regular_file() && e.path().extension() == \".txt\") files.push_back(e.path());\n    std::sort(files.begin(), files.end());\n    if (files.empty()) throw std::runtime_error(\"Tidak ada file .txt: \" + dir.string());\n    return files;\n}",
-    "line_start": 69,
-    "line_end": 76,
+    "line_start": 74,
+    "line_end": 81,
     "anchor": "function-wc-discover",
     "signature": "inline std::vector<fs::path> discover(const fs::path& dir)",
-    "source_sha256": "7da4aa7ce23eb4aa6d0f16216bb12ca095f8ed4d535fdcccc97bf38cdd2aeea8"
+    "source_sha256": "0c3b72286201e8f6f393433caefe2a828b833b404c59cc2ef4bbadbcc458fc70"
   },
   {
     "id": "wc::process_file",
@@ -146,12 +146,12 @@
     "effects": "Tidak thread-safe bila counts, buffer, atau w dibagi untuk ditulis bersamaan. OpenMP menyediakan objek per thread; MPI menyediakan objek per proses. Non-ASCII menjadi pemisah byte, bukan dinormalisasi Unicode. Seluruh file berada dalam buffer, bukan streaming per blok.",
     "cost": "Secara rata-rata mendekati O(B) byte plus hashing token dengan unordered_map; kasus terburuk bergantung tabrakan hash. Memori meliputi kapasitas buffer file terbesar yang pernah dibaca worker, word, dan vocabulary lokal.",
     "spoken": "Process file adalah inti yang dipakai semua paradigma. Fungsi ini membaca satu buku dan menghitung kata ke map lokal. Kesamaan fungsi ini membantu menjaga kontrak tokenisasi tetap sama meskipun pembagian pekerjaan berbeda.",
-    "code": "inline void process_file(const fs::path& path, std::string& buffer, Counts& counts, Worker& w) {\n    try {\n        std::ifstream f(path, std::ios::binary | std::ios::ate);\n        if (!f) throw std::runtime_error(\"open\");\n        auto n = f.tellg();\n        if (n < 0) throw std::runtime_error(\"tellg\");\n        f.seekg(0);\n        buffer.resize(static_cast<size_t>(n));\n        if (n > 0 && !f.read(buffer.data(), n)) throw std::runtime_error(\"read\");\n        w.files++;\n        w.bytes += static_cast<uint64_t>(n);\n        std::string word;\n        word.reserve(32);\n        auto flush = [&]() {\n            if (word.size() >= 3 && STOPWORDS.find(word) == STOPWORDS.end()) {\n                counts[word]++;\n                w.words++;\n            }\n            word.clear();\n        };\n        // Kontrak eksplisit ASCII: huruf beraksen UTF-8 menjadi pemisah byte.\n        for (unsigned char ch : buffer) {\n            if (ch >= 'A' && ch <= 'Z') word.push_back(static_cast<char>(ch + ('a' - 'A')));\n            else if (ch >= 'a' && ch <= 'z') word.push_back(static_cast<char>(ch));\n            else if (!word.empty()) flush();\n        }\n        if (!word.empty()) flush();\n    } catch (...) { w.errors++; }\n}",
-    "line_start": 82,
-    "line_end": 110,
+    "code": "inline void process_file(const fs::path& path, std::string& buffer, Counts& counts, Worker& w) {\n    try {\n        std::ifstream f(path, std::ios::binary | std::ios::ate);\n        if (!f) throw std::runtime_error(\"open\");\n        auto n = f.tellg();\n        if (n < 0) throw std::runtime_error(\"tellg\");\n        f.seekg(0);\n        buffer.resize(static_cast<size_t>(n));\n        if (n > 0 && !f.read(buffer.data(), n)) throw std::runtime_error(\"read\");\n        w.files++;\n        w.bytes += static_cast<uint64_t>(n);\n        std::string word;\n        word.reserve(32);\n        // Hitung token yang lolos filter, lalu kosongkan word untuk token berikutnya.\n        auto flush = [&]() {\n            if (word.size() >= 3 && STOPWORDS.find(word) == STOPWORDS.end()) {\n                counts[word]++;\n                w.words++;\n            }\n            word.clear();\n        };\n        // Kontrak eksplisit ASCII: huruf beraksen UTF-8 menjadi pemisah byte.\n        for (unsigned char ch : buffer) {\n            if (ch >= 'A' && ch <= 'Z') word.push_back(static_cast<char>(ch + ('a' - 'A')));\n            else if (ch >= 'a' && ch <= 'z') word.push_back(static_cast<char>(ch));\n            else if (!word.empty()) flush();\n        }\n        if (!word.empty()) flush();\n    } catch (...) { w.errors++; }\n}",
+    "line_start": 91,
+    "line_end": 120,
     "anchor": "function-wc-process-file",
     "signature": "inline void process_file(const fs::path& path, std::string& buffer, Counts& counts, Worker& w)",
-    "source_sha256": "7da4aa7ce23eb4aa6d0f16216bb12ca095f8ed4d535fdcccc97bf38cdd2aeea8"
+    "source_sha256": "0c3b72286201e8f6f393433caefe2a828b833b404c59cc2ef4bbadbcc458fc70"
   },
   {
     "id": "lambda flush",
@@ -171,11 +171,11 @@
     "cost": "Pencarian dan penambahan hash rata-rata konstan dalam jumlah entri, tetapi biaya hashing bergantung panjang token.",
     "spoken": "Flush mengecek apakah satu kata layak dihitung. Setelah diproses, word selalu dikosongkan agar karakter berikutnya memulai token baru.",
     "code": "auto flush = [&]() {\n            if (word.size() >= 3 && STOPWORDS.find(word) == STOPWORDS.end()) {\n                counts[word]++;\n                w.words++;\n            }\n            word.clear();\n        }",
-    "line_start": 95,
-    "line_end": 101,
+    "line_start": 105,
+    "line_end": 111,
     "anchor": "function-lambda-flush",
     "signature": "auto flush = [&]()",
-    "source_sha256": "7da4aa7ce23eb4aa6d0f16216bb12ca095f8ed4d535fdcccc97bf38cdd2aeea8"
+    "source_sha256": "0c3b72286201e8f6f393433caefe2a828b833b404c59cc2ef4bbadbcc458fc70"
   },
   {
     "id": "wc::check_workers",
@@ -199,11 +199,11 @@
     "cost": "Waktu O(P), memori tambahan O(1), P jumlah worker.",
     "spoken": "Check workers adalah pagar validasi. Jika ada kegagalan, hasil tidak dilanjutkan sebagai tabel yang seolah-olah lengkap.",
     "code": "inline void check_workers(const std::vector<Worker>& workers) {\n    uint64_t errors = 0;\n    for (const auto& w : workers) errors += w.errors;\n    if (errors) throw std::runtime_error(\"Gagal memproses \" + std::to_string(errors) + \" file; hasil ditolak\");\n}",
-    "line_start": 111,
-    "line_end": 115,
+    "line_start": 122,
+    "line_end": 126,
     "anchor": "function-wc-check-workers",
     "signature": "inline void check_workers(const std::vector<Worker>& workers)",
-    "source_sha256": "7da4aa7ce23eb4aa6d0f16216bb12ca095f8ed4d535fdcccc97bf38cdd2aeea8"
+    "source_sha256": "0c3b72286201e8f6f393433caefe2a828b833b404c59cc2ef4bbadbcc458fc70"
   },
   {
     "id": "wc::merge",
@@ -233,11 +233,11 @@
     "cost": "Rata-rata O(Ulokal) operasi map ditambah hashing karakter; global dapat tumbuh hingga vocabulary gabungan.",
     "spoken": "Merge menjumlahkan frekuensi yang sama dari map berbeda. Pada OpenMP, tahap ini berjalan satu per satu setelah semua thread selesai.",
     "code": "inline void merge(Counts& global, const Counts& local) {\n    for (const auto& kv : local) global[kv.first] += kv.second;\n}",
-    "line_start": 116,
-    "line_end": 118,
+    "line_start": 128,
+    "line_end": 130,
     "anchor": "function-wc-merge",
     "signature": "inline void merge(Counts& global, const Counts& local)",
-    "source_sha256": "7da4aa7ce23eb4aa6d0f16216bb12ca095f8ed4d535fdcccc97bf38cdd2aeea8"
+    "source_sha256": "0c3b72286201e8f6f393433caefe2a828b833b404c59cc2ef4bbadbcc458fc70"
   },
   {
     "id": "wc::export_counts",
@@ -269,11 +269,11 @@
     "cost": "O(U log U) perbandingan kata dan O(U) pointer, ditambah panjang byte output; U jumlah kata unik.",
     "spoken": "Export counts membuat hasil dapat diverifikasi. Semua kata diurutkan dan ditulis dengan format tetap, sehingga perbedaan urutan internal map tidak mengubah hash hasil.",
     "code": "inline void export_counts(const Counts& counts, const fs::path& path) {\n    if (path.empty()) return;\n    std::vector<const Counts::value_type*> sorted;\n    sorted.reserve(counts.size());\n    for (const auto& kv : counts) sorted.push_back(&kv);\n    std::sort(sorted.begin(), sorted.end(), [](auto a, auto b) { return a->first < b->first; });\n    std::ofstream out(path, std::ios::binary);\n    if (!out) throw std::runtime_error(\"Tidak bisa menulis counts: \" + path.string());\n    for (auto kv : sorted) out << kv->first << '\\t' << kv->second << '\\n';\n    out.close();\n    if (!out) throw std::runtime_error(\"Penulisan counts gagal\");\n}",
-    "line_start": 120,
-    "line_end": 131,
+    "line_start": 135,
+    "line_end": 146,
     "anchor": "function-wc-export-counts",
     "signature": "inline void export_counts(const Counts& counts, const fs::path& path)",
-    "source_sha256": "7da4aa7ce23eb4aa6d0f16216bb12ca095f8ed4d535fdcccc97bf38cdd2aeea8"
+    "source_sha256": "0c3b72286201e8f6f393433caefe2a828b833b404c59cc2ef4bbadbcc458fc70"
   },
   {
     "id": "lambda pembanding kata",
@@ -302,11 +302,11 @@
     "cost": "Satu perbandingan dapat membaca hingga panjang prefix bersama kedua kata.",
     "spoken": "Lambda ini hanya menentukan urutan alfabet kata untuk ekspor. Ini tidak mengurutkan berdasarkan frekuensi dan bukan proses memilih Top sepuluh.",
     "code": "[](auto a, auto b) { return a->first < b->first; }",
-    "line_start": 125,
-    "line_end": 125,
+    "line_start": 140,
+    "line_end": 140,
     "anchor": "function-lambda-pembanding-kata",
     "signature": "[](auto a, auto b)",
-    "source_sha256": "7da4aa7ce23eb4aa6d0f16216bb12ca095f8ed4d535fdcccc97bf38cdd2aeea8"
+    "source_sha256": "0c3b72286201e8f6f393433caefe2a828b833b404c59cc2ef4bbadbcc458fc70"
   },
   {
     "id": "wc::report",
@@ -359,11 +359,11 @@
     "cost": "O(U+P), serta panjang JSON. Lambda writer dipanggil dua kali jika ekspor metrics aktif.",
     "spoken": "Report mengubah hasil program menjadi metrik yang bisa dibaca runner. Fungsi ini memastikan jumlah seluruh frekuensi sama dengan token valid, kemudian menulis waktu fase dan statistik setiap worker.",
     "code": "inline void report(const std::string& paradigm, const Options& o, int requested,\n                   const Counts& counts, const std::vector<Worker>& workers, const Timings& t) {\n    check_workers(workers);\n    uint64_t files = 0, bytes = 0, words = 0;\n    for (const auto& w : workers) { files += w.files; bytes += w.bytes; words += w.words; }\n    uint64_t sum = 0;\n    for (const auto& kv : counts) sum += kv.second;\n    if (sum != words) throw std::runtime_error(\"Jumlah frekuensi tidak sama dengan total kata\");\n    auto write = [&](std::ostream& out) {\n        out << std::setprecision(12) << \"{\\n  \\\"schema_version\\\": 1,\\n  \\\"paradigm\\\": \\\"\" << paradigm\n            << \"\\\",\\n  \\\"requested_workers\\\": \" << requested << \",\\n  \\\"actual_workers\\\": \" << workers.size()\n            << \",\\n  \\\"schedule\\\": \\\"\" << (paradigm == \"OpenMP\" ? o.schedule : (paradigm == \"MPI\" ? \"cyclic\" : \"serial\"))\n            << \"\\\",\\n  \\\"chunk\\\": \" << (paradigm == \"OpenMP\" ? o.chunk : 0)\n            << \",\\n  \\\"files\\\": \" << files << \",\\n  \\\"bytes\\\": \" << bytes << \",\\n  \\\"valid_words\\\": \" << words\n            << \",\\n  \\\"unique_words\\\": \" << counts.size()\n            << \",\\n  \\\"scan_sec\\\": \" << t.scan << \",\\n  \\\"compute_sec\\\": \" << t.compute\n            << \",\\n  \\\"aggregation_sec\\\": \" << t.aggregation << \",\\n  \\\"kernel_sec\\\": \" << t.compute + t.aggregation\n            << \",\\n  \\\"sort_export_sec\\\": \" << t.export_sec << \",\\n  \\\"pipeline_sec\\\": \" << t.pipeline << \",\\n  \\\"workers\\\": [\";\n        for (size_t i = 0; i < workers.size(); ++i) {\n            const auto& w = workers[i];\n            if (i) out << ',';\n            out << \"\\n    {\\\"id\\\":\" << i << \",\\\"files\\\":\" << w.files << \",\\\"bytes\\\":\" << w.bytes\n                << \",\\\"words\\\":\" << w.words << \",\\\"errors\\\":\" << w.errors << \",\\\"compute_sec\\\":\" << w.compute_sec\n                << \",\\\"cpu_start\\\":\" << w.cpu_start << \",\\\"cpu_end\\\":\" << w.cpu_end << '}';\n        }\n        out << \"\\n  ]\\n}\\n\";\n    };\n    if (!o.metrics_path.empty()) {\n        std::ofstream out(o.metrics_path);\n        if (!out) throw std::runtime_error(\"Tidak bisa menulis metrics\");\n        write(out); out.close();\n        if (!out) throw std::runtime_error(\"Penulisan metrics gagal\");\n    }\n    write(std::cout);\n}",
-    "line_start": 132,
-    "line_end": 166,
+    "line_start": 149,
+    "line_end": 183,
     "anchor": "function-wc-report",
     "signature": "inline void report(const std::string& paradigm, const Options& o, int requested,\n                   const Counts& counts, const std::vector<Worker>& workers, const Timings& t)",
-    "source_sha256": "7da4aa7ce23eb4aa6d0f16216bb12ca095f8ed4d535fdcccc97bf38cdd2aeea8"
+    "source_sha256": "0c3b72286201e8f6f393433caefe2a828b833b404c59cc2ef4bbadbcc458fc70"
   },
   {
     "id": "lambda write",
@@ -389,11 +389,11 @@
     "cost": "O(P) entri dan jumlah byte teks JSON.",
     "spoken": "Writer dipakai ulang agar format JSON pada file metrics dan terminal berasal dari kode penulisan yang sama.",
     "code": "auto write = [&](std::ostream& out) {\n        out << std::setprecision(12) << \"{\\n  \\\"schema_version\\\": 1,\\n  \\\"paradigm\\\": \\\"\" << paradigm\n            << \"\\\",\\n  \\\"requested_workers\\\": \" << requested << \",\\n  \\\"actual_workers\\\": \" << workers.size()\n            << \",\\n  \\\"schedule\\\": \\\"\" << (paradigm == \"OpenMP\" ? o.schedule : (paradigm == \"MPI\" ? \"cyclic\" : \"serial\"))\n            << \"\\\",\\n  \\\"chunk\\\": \" << (paradigm == \"OpenMP\" ? o.chunk : 0)\n            << \",\\n  \\\"files\\\": \" << files << \",\\n  \\\"bytes\\\": \" << bytes << \",\\n  \\\"valid_words\\\": \" << words\n            << \",\\n  \\\"unique_words\\\": \" << counts.size()\n            << \",\\n  \\\"scan_sec\\\": \" << t.scan << \",\\n  \\\"compute_sec\\\": \" << t.compute\n            << \",\\n  \\\"aggregation_sec\\\": \" << t.aggregation << \",\\n  \\\"kernel_sec\\\": \" << t.compute + t.aggregation\n            << \",\\n  \\\"sort_export_sec\\\": \" << t.export_sec << \",\\n  \\\"pipeline_sec\\\": \" << t.pipeline << \",\\n  \\\"workers\\\": [\";\n        for (size_t i = 0; i < workers.size(); ++i) {\n            const auto& w = workers[i];\n            if (i) out << ',';\n            out << \"\\n    {\\\"id\\\":\" << i << \",\\\"files\\\":\" << w.files << \",\\\"bytes\\\":\" << w.bytes\n                << \",\\\"words\\\":\" << w.words << \",\\\"errors\\\":\" << w.errors << \",\\\"compute_sec\\\":\" << w.compute_sec\n                << \",\\\"cpu_start\\\":\" << w.cpu_start << \",\\\"cpu_end\\\":\" << w.cpu_end << '}';\n        }\n        out << \"\\n  ]\\n}\\n\";\n    }",
-    "line_start": 140,
-    "line_end": 158,
+    "line_start": 157,
+    "line_end": 175,
     "anchor": "function-lambda-write",
     "signature": "auto write = [&](std::ostream& out)",
-    "source_sha256": "7da4aa7ce23eb4aa6d0f16216bb12ca095f8ed4d535fdcccc97bf38cdd2aeea8"
+    "source_sha256": "0c3b72286201e8f6f393433caefe2a828b833b404c59cc2ef4bbadbcc458fc70"
   },
   {
     "id": "Serial::main",
@@ -427,11 +427,11 @@
     "cost": "Sejalan ukuran seluruh input dan vocabulary; buffer dipakai ulang lintas file. Tidak ada biaya agregasi map terpisah.",
     "spoken": "Main Serial menjalankan seluruh tahapan pada satu alur. Waktu kernel menjadi pembanding bagi speedup implementasi OpenMP dan MPI pada cakupan dataset yang sama.",
     "code": "int main(int argc, char** argv) {\n    try {\n        const auto o = wc::options(argc, argv);\n        const auto begin = wc::Clock::now();\n        const auto files = wc::discover(o.directory);\n        const auto scan_end = wc::Clock::now();\n        wc::Counts counts;\n        std::vector<wc::Worker> workers(1);\n        auto& w = workers[0];\n        w.cpu_start = sched_getcpu();\n        counts.reserve(200000);\n        std::string buffer;\n        for (const auto& path : files) wc::process_file(path, buffer, counts, w);\n        const auto compute_end = wc::Clock::now();\n        w.compute_sec = wc::seconds(scan_end, compute_end);\n        w.cpu_end = sched_getcpu();\n        wc::check_workers(workers);\n        wc::export_counts(counts, o.counts_path);\n        const auto end = wc::Clock::now();\n        wc::report(\"Serial\", o, 1, counts, workers, {wc::seconds(begin, scan_end),\n            wc::seconds(scan_end, compute_end), 0, wc::seconds(compute_end, end), wc::seconds(begin, end)});\n        return 0;\n    } catch (const std::exception& e) { std::cerr << e.what() << '\\n'; return 1; }\n}",
-    "line_start": 2,
-    "line_end": 25,
+    "line_start": 4,
+    "line_end": 27,
     "anchor": "function-serial-main",
     "signature": "int main(int argc, char** argv)",
-    "source_sha256": "c3745f9ad8fd77289415e8f8ac4e48e52f1f2d1232a9cec8cc09180415c28e99"
+    "source_sha256": "1bdf64a49326ff6249c5c3f518a733d6efc5553b55b72eeaf148942800bf9e70"
   },
   {
     "id": "OpenMP::main",
@@ -465,12 +465,12 @@
     "effects": "File list dibaca bersama, tetapi map/buffer/statistik ditulis per thread. Tidak ada critical pada loop merge: merge sekuensial setelah region. nowait hanya menghapus barrier pada akhir for, bukan barrier akhir region. clear map setelah merge termasuk agregasi.",
     "cost": "Compute bergantung distribusi input; tidak dijamin O(B/P). Memori: P map lokal yang dapat memuat kata sama, P buffer, daftar file, dan metadata; agregasi mengunjungi seluruh entri lokal.",
     "spoken": "Main OpenMP membagi indeks file ke thread dan menjaga map masing-masing. Sesudah semua thread keluar dari region paralel, hasil digabungkan. Karena itu, fase compute bisa dipercepat sementara merge tetap menjadi pekerjaan sekuensial.",
-    "code": "int main(int argc, char** argv) {\n    try {\n        const auto o = wc::options(argc, argv, true);\n        omp_set_dynamic(0);\n        omp_set_num_threads(o.workers);\n        // static,0 = blok kontigu; static dengan --chunk sengaja tidak digunakan.\n        omp_set_schedule(o.schedule == \"static\" ? omp_sched_static :\n            (o.schedule == \"guided\" ? omp_sched_guided : omp_sched_dynamic), o.schedule == \"static\" ? 0 : o.chunk);\n        const auto begin = wc::Clock::now();\n        const auto files = wc::discover(o.directory);\n        const auto scan_end = wc::Clock::now();\n        std::vector<wc::Counts> maps(o.workers);\n        std::vector<wc::Worker> workers(o.workers);\n        int actual = 0;\n        #pragma omp parallel\n        {\n            const int tid = omp_get_thread_num();\n            #pragma omp single\n            actual = omp_get_num_threads();\n            auto& w = workers[tid];\n            const auto worker_start = wc::Clock::now();\n            w.cpu_start = sched_getcpu();\n            maps[tid].reserve(200000);\n            std::string buffer;\n            #pragma omp for schedule(runtime) nowait\n            for (size_t i = 0; i < files.size(); ++i)\n                wc::process_file(files[i], buffer, maps[tid], w);\n            w.compute_sec = wc::seconds(worker_start, wc::Clock::now());\n            w.cpu_end = sched_getcpu();\n        }\n        const auto compute_end = wc::Clock::now();\n        workers.resize(actual);\n        wc::check_workers(workers);\n        wc::Counts counts = std::move(maps[0]);\n        for (int t = 1; t < actual; ++t) { wc::merge(counts, maps[t]); maps[t].clear(); }\n        const auto agg_end = wc::Clock::now();\n        wc::export_counts(counts, o.counts_path);\n        const auto end = wc::Clock::now();\n        wc::report(\"OpenMP\", o, o.workers, counts, workers, {wc::seconds(begin, scan_end),\n            wc::seconds(scan_end, compute_end), wc::seconds(compute_end, agg_end),\n            wc::seconds(agg_end, end), wc::seconds(begin, end)});\n        return 0;\n    } catch (const std::exception& e) { std::cerr << e.what() << '\\n'; return 1; }\n}",
-    "line_start": 3,
-    "line_end": 46,
+    "code": "int main(int argc, char** argv) {\n    try {\n        const auto o = wc::options(argc, argv, true);\n        omp_set_dynamic(0);\n        omp_set_num_threads(o.workers);\n        // static,0 = blok kontigu; static dengan --chunk sengaja tidak digunakan.\n        omp_set_schedule(o.schedule == \"static\" ? omp_sched_static :\n            (o.schedule == \"guided\" ? omp_sched_guided : omp_sched_dynamic), o.schedule == \"static\" ? 0 : o.chunk);\n        const auto begin = wc::Clock::now();\n        const auto files = wc::discover(o.directory);\n        const auto scan_end = wc::Clock::now();\n        std::vector<wc::Counts> maps(o.workers);\n        std::vector<wc::Worker> workers(o.workers);\n        int actual = 0;\n        #pragma omp parallel\n        {\n            const int tid = omp_get_thread_num();\n            #pragma omp single\n            actual = omp_get_num_threads();\n            auto& w = workers[tid];\n            const auto worker_start = wc::Clock::now();\n            w.cpu_start = sched_getcpu();\n            maps[tid].reserve(200000);\n            std::string buffer;\n            #pragma omp for schedule(runtime) nowait\n            for (size_t i = 0; i < files.size(); ++i)\n                wc::process_file(files[i], buffer, maps[tid], w);\n            w.compute_sec = wc::seconds(worker_start, wc::Clock::now());\n            w.cpu_end = sched_getcpu();\n        }\n        const auto compute_end = wc::Clock::now();\n        workers.resize(actual);\n        wc::check_workers(workers);\n        // Region paralel sudah selesai; merge map dilakukan sekuensial tanpa critical.\n        wc::Counts counts = std::move(maps[0]);\n        for (int t = 1; t < actual; ++t) { wc::merge(counts, maps[t]); maps[t].clear(); }\n        const auto agg_end = wc::Clock::now();\n        wc::export_counts(counts, o.counts_path);\n        const auto end = wc::Clock::now();\n        wc::report(\"OpenMP\", o, o.workers, counts, workers, {wc::seconds(begin, scan_end),\n            wc::seconds(scan_end, compute_end), wc::seconds(compute_end, agg_end),\n            wc::seconds(agg_end, end), wc::seconds(begin, end)});\n        return 0;\n    } catch (const std::exception& e) { std::cerr << e.what() << '\\n'; return 1; }\n}",
+    "line_start": 5,
+    "line_end": 49,
     "anchor": "function-openmp-main",
     "signature": "int main(int argc, char** argv)",
-    "source_sha256": "30f7a4b9d163ecd5111ff138ddb4dda7b461e59e8aab636bcd3e2732ddf709ba"
+    "source_sha256": "ddd471960bb10d93cc41c33329d8353780ca1ea02ead5be7122b039881395389"
   },
   {
     "id": "MPI::send_payload",
@@ -496,11 +496,11 @@
     "cost": "Transfer O(L) byte dan sekitar ceil(L/64 MiB) pesan data + satu pesan panjang; string payload sudah dibangun di caller, tidak di-stream langsung dari map.",
     "spoken": "Send payload mengirim panjang data lebih dahulu, kemudian isi dalam potongan maksimal 64 MiB. Cara ini menghindari konversi panjang seluruh payload menjadi satu count bertipe int.",
     "code": "static void send_payload(const std::string& payload) {\n    uint64_t n = payload.size();\n    MPI_Send(&n, 1, MPI_UINT64_T, 0, 0, MPI_COMM_WORLD);\n    for (uint64_t offset = 0; offset < n;) {\n        int chunk = static_cast<int>(std::min<uint64_t>(n - offset, 64 * 1024 * 1024));\n        MPI_Send(payload.data() + offset, chunk, MPI_CHAR, 0, 1, MPI_COMM_WORLD);\n        offset += chunk;\n    }\n}",
-    "line_start": 6,
-    "line_end": 14,
+    "line_start": 7,
+    "line_end": 15,
     "anchor": "function-mpi-send-payload",
     "signature": "static void send_payload(const std::string& payload)",
-    "source_sha256": "3347b59c89460b0097fde7b4bb31a00afe359ba38cf4b891f2ff893bb35bbcec"
+    "source_sha256": "f06e37e975828fdf851fbba0a7691caf163e8d3e7624bba886cc16ea67aa5413"
   },
   {
     "id": "MPI::receive_merge",
@@ -532,11 +532,11 @@
     "cost": "O(L) parsing ditambah operasi hash per entri; memori meliputi payload penuh dan representasi stream serta pertumbuhan map global.",
     "spoken": "Receive merge menerima data dari satu rank dan menjumlahkan frekuensinya ke map rank nol. Penerimaan berlangsung per rank, sehingga waktu ini termasuk bagian agregasi MPI.",
     "code": "static void receive_merge(int rank, wc::Counts& counts) {\n    uint64_t n = 0;\n    MPI_Recv(&n, 1, MPI_UINT64_T, rank, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE);\n    std::string payload(n, '\\0');\n    for (uint64_t offset = 0; offset < n;) {\n        int chunk = static_cast<int>(std::min<uint64_t>(n - offset, 64 * 1024 * 1024));\n        MPI_Recv(payload.data() + offset, chunk, MPI_CHAR, rank, 1, MPI_COMM_WORLD, MPI_STATUS_IGNORE);\n        offset += chunk;\n    }\n    std::istringstream in(payload);\n    std::string word;\n    uint64_t count;\n    while (in >> word >> count) counts[word] += count;\n    if (!in.eof()) throw std::runtime_error(\"Payload MPI tidak valid\");\n}",
-    "line_start": 15,
-    "line_end": 29,
+    "line_start": 17,
+    "line_end": 31,
     "anchor": "function-mpi-receive-merge",
     "signature": "static void receive_merge(int rank, wc::Counts& counts)",
-    "source_sha256": "3347b59c89460b0097fde7b4bb31a00afe359ba38cf4b891f2ff893bb35bbcec"
+    "source_sha256": "f06e37e975828fdf851fbba0a7691caf163e8d3e7624bba886cc16ea67aa5413"
   },
   {
     "id": "MPI::main",
@@ -572,10 +572,10 @@
     "cost": "Distribusi jumlah file siklik tidak menjamin ukuran byte atau waktu seimbang. Memori setiap rank mencakup vocabulary dan buffer; rank nonzero juga membuat payload teks, sedangkan rank 0 mengumpulkan vocabulary global.",
     "spoken": "Main MPI membagi file berdasarkan rank. Setelah setiap proses selesai, error dijumlahkan bersama, statistik dikumpulkan, dan map rank lain dikirim ke rank nol. Implementasi ini memakai message passing, tetapi eksperimen yang tersedia tetap dijalankan di satu komputer.",
     "code": "int main(int argc, char** argv) {\n    MPI_Init(&argc, &argv);\n    int rank = 0, size = 1;\n    MPI_Comm_rank(MPI_COMM_WORLD, &rank);\n    MPI_Comm_size(MPI_COMM_WORLD, &size);\n    try {\n        const auto o = wc::options(argc, argv);\n        const auto begin = wc::Clock::now();\n        const auto files = wc::discover(o.directory);\n        MPI_Barrier(MPI_COMM_WORLD);\n        const auto scan_end = wc::Clock::now();\n        wc::Counts counts;\n        wc::Worker local;\n        local.cpu_start = sched_getcpu();\n        const auto worker_start = wc::Clock::now();\n        counts.reserve(200000);\n        std::string buffer;\n        for (size_t i = static_cast<size_t>(rank); i < files.size(); i += static_cast<size_t>(size))\n            wc::process_file(files[i], buffer, counts, local);\n        local.compute_sec = wc::seconds(worker_start, wc::Clock::now());\n        local.cpu_end = sched_getcpu();\n        MPI_Barrier(MPI_COMM_WORLD);\n        const auto compute_end = wc::Clock::now();\n        // Reduksi error, pengumpulan statistik, serialisasi, dan merge termasuk agregasi.\n        uint64_t errors = 0;\n        MPI_Allreduce(&local.errors, &errors, 1, MPI_UINT64_T, MPI_SUM, MPI_COMM_WORLD);\n        if (errors) throw std::runtime_error(\"Pembacaan file MPI gagal; hasil ditolak\");\n        std::vector<wc::Worker> workers;\n        if (rank == 0) workers.resize(size);\n        // Worker adalah trivially copyable; pengujian dibatasi satu host/toolchain yang sama.\n        MPI_Gather(&local, sizeof(wc::Worker), MPI_BYTE, rank == 0 ? workers.data() : nullptr,\n                   sizeof(wc::Worker), MPI_BYTE, 0, MPI_COMM_WORLD);\n        if (rank == 0) {\n            for (int src = 1; src < size; ++src) receive_merge(src, counts);\n            const auto agg_end = wc::Clock::now();\n            wc::export_counts(counts, o.counts_path);\n            const auto end = wc::Clock::now();\n            wc::report(\"MPI\", o, size, counts, workers, {wc::seconds(begin, scan_end),\n                wc::seconds(scan_end, compute_end), wc::seconds(compute_end, agg_end),\n                wc::seconds(agg_end, end), wc::seconds(begin, end)});\n        } else {\n            std::ostringstream out;\n            for (const auto& kv : counts) out << kv.first << ' ' << kv.second << '\\n';\n            send_payload(out.str());\n        }\n        MPI_Finalize();\n        return 0;\n    } catch (const std::exception& e) {\n        std::cerr << \"Rank \" << rank << \": \" << e.what() << '\\n';\n        MPI_Abort(MPI_COMM_WORLD, 1);\n        return 1;\n    }\n}",
-    "line_start": 30,
-    "line_end": 82,
+    "line_start": 34,
+    "line_end": 86,
     "anchor": "function-mpi-main",
     "signature": "int main(int argc, char** argv)",
-    "source_sha256": "3347b59c89460b0097fde7b4bb31a00afe359ba38cf4b891f2ff893bb35bbcec"
+    "source_sha256": "f06e37e975828fdf851fbba0a7691caf163e8d3e7624bba886cc16ea67aa5413"
   }
 ]

@@ -85,19 +85,43 @@ python3 -m venv .venv
 .venv/bin/pip install numpy matplotlib
 ```
 
-## Menjalankan satu program
+## Menjalankan executable C++
+
+Kompilasi dari root proyek dengan `make -j3`. Hasilnya adalah tiga executable Linux:
+`build/serial`, `build/openmp`, dan `build/mpi_wordcount`.
 
 ```bash
-./build/serial Dataset/pg19_all --counts /tmp/serial.tsv --metrics /tmp/serial.json
-./build/openmp Dataset/pg19_all 8 --schedule dynamic --chunk 4 --counts /tmp/openmp.tsv --metrics /tmp/openmp.json
-OMPI_MCA_btl=self,vader,tcp mpirun --host localhost:8 --bind-to none --mca pml ob1 -np 8 ./build/mpi_wordcount Dataset/pg19_all --counts /tmp/mpi.tsv --metrics /tmp/mpi.json
-sha256sum /tmp/serial.tsv /tmp/openmp.tsv /tmp/mpi.tsv
+# Serial: satu alur
+./build/serial Dataset/pg19_all
+
+# OpenMP: 8 thread
+./build/openmp Dataset/pg19_all 8 --schedule dynamic --chunk 4
+
+# MPI: 8 proses pada satu komputer
+OMPI_MCA_btl=self,vader,tcp mpirun --host localhost:8 --bind-to none --mca pml ob1 -np 8 ./build/mpi_wordcount Dataset/pg19_all
 ```
 
-Program mencetak metrik JSON. Ekspor `--counts` berupa semua kata yang diurutkan
-leksikografis, satu baris `kata<TAB>frekuensi<LF>`, tanpa header. `--metrics` menyimpan
-salinan JSON. Isi TSV tidak memuat waktu, jumlah worker, atau path agar hash dapat
-dibandingkan antarimplementasi.
+Program langsung mencetak metrik JSON di terminal. Tambahkan opsi ekspor jika ingin
+menyimpan seluruh frekuensi dan metrik:
+
+```bash
+mkdir -p build/hasil-manual
+./build/serial Dataset/pg19_all --counts build/hasil-manual/serial.tsv --metrics build/hasil-manual/serial.json
+./build/openmp Dataset/pg19_all 8 --schedule dynamic --chunk 4 --counts build/hasil-manual/openmp.tsv --metrics build/hasil-manual/openmp.json
+OMPI_MCA_btl=self,vader,tcp mpirun --host localhost:8 --bind-to none --mca pml ob1 -np 8 ./build/mpi_wordcount Dataset/pg19_all --counts build/hasil-manual/mpi.tsv --metrics build/hasil-manual/mpi.json
+sha256sum build/hasil-manual/serial.tsv build/hasil-manual/openmp.tsv build/hasil-manual/mpi.tsv
+```
+
+`--counts` berisi semua kata yang diurutkan alfabet dalam format
+`kata<TAB>frekuensi<LF>`, tanpa header. `--metrics` menyimpan salinan JSON.
+Angka `8` setelah direktori pada OpenMP adalah jumlah thread; `-np 8` pada
+mpirun adalah jumlah proses MPI. Berkas keluaran pada path yang sama akan ditulis
+ulang jika perintah diulangi. Lihat [panduan executable C++](docs/CARA_MENJALANKAN.md)
+untuk kompilasi manual dan contoh input kecil.
+
+Wrapper Python tetap tersedia sebagai pilihan otomatis:
+`python3 scripts/jalankan.py demo` atau `python3 scripts/jalankan.py --help`.
+Program pengolah katanya tetap ketiga executable C++ di atas.
 
 ## Benchmark yang dapat direproduksi
 

@@ -1,5 +1,7 @@
 #include "wordcount.hpp"
 #include <omp.h>
+// Membagi file ke beberapa thread dengan map lokal, lalu menggabungkan hasilnya.
+// Argumen: [direktori] [thread] [--schedule static|dynamic|guided] [--chunk N].
 int main(int argc, char** argv) {
     try {
         const auto o = wc::options(argc, argv, true);
@@ -33,6 +35,7 @@ int main(int argc, char** argv) {
         const auto compute_end = wc::Clock::now();
         workers.resize(actual);
         wc::check_workers(workers);
+        // Region paralel sudah selesai; merge map dilakukan sekuensial tanpa critical.
         wc::Counts counts = std::move(maps[0]);
         for (int t = 1; t < actual; ++t) { wc::merge(counts, maps[t]); maps[t].clear(); }
         const auto agg_end = wc::Clock::now();

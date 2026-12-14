@@ -4,7 +4,7 @@ Seluruh kode berikut diambil verbatim dari empat file src; nomor baris ditampilk
 
 ## src/wordcount.hpp
 
-SHA-256: `7da4aa7ce23eb4aa6d0f16216bb12ca095f8ed4d535fdcccc97bf38cdd2aeea8`
+SHA-256: `0c3b72286201e8f6f393433caefe2a828b833b404c59cc2ef4bbadbcc458fc70`
 
 ```cpp
 #pragma once
@@ -26,6 +26,7 @@ namespace wc {
 namespace fs = std::filesystem;
 using Clock = std::chrono::steady_clock;
 using Counts = std::unordered_map<std::string, uint64_t>;
+// Mengembalikan selisih waktu a ke b dalam satuan detik.
 inline double seconds(Clock::time_point a, Clock::time_point b) {
     return std::chrono::duration<double>(b - a).count();
 }
@@ -47,11 +48,14 @@ inline const std::unordered_set<std::string> STOPWORDS = {
     "both", "same", "between", "against", "long", "many", "found"
 
 };
+// Opsi input/ekspor; workers, schedule, dan chunk digunakan oleh OpenMP.
 struct Options {
     fs::path directory = "Dataset/pg19_all", counts_path, metrics_path;
     int workers = 4, chunk = 4;
     std::string schedule = "dynamic";
 };
+// Membaca direktori dan opsi dari argc/argv; openmp mengaktifkan opsi thread/scheduling.
+// Mengembalikan Options, atau melempar error jika argumen yang diperiksa tidak valid.
 inline Options options(int argc, char** argv, bool openmp = false) {
     Options o;
     int i = 1;
@@ -75,6 +79,7 @@ inline Options options(int argc, char** argv, bool openmp = false) {
         throw std::runtime_error("Berkas counts dan metrics harus berbeda");
     return o;
 }
+// Mencari file .txt dalam dir secara rekursif dan mengembalikan daftar path terurut.
 inline std::vector<fs::path> discover(const fs::path& dir) {
     std::vector<fs::path> files;
     for (const auto& e : fs::recursive_directory_iterator(dir))
@@ -83,11 +88,15 @@ inline std::vector<fs::path> discover(const fs::path& dir) {
     if (files.empty()) throw std::runtime_error("Tidak ada file .txt: " + dir.string());
     return files;
 }
+// Statistik per worker: file, byte, token valid, error, durasi, dan snapshot CPU.
 struct alignas(64) Worker {
     uint64_t files = 0, bytes = 0, words = 0, errors = 0;
     double compute_sec = 0;
     int cpu_start = -1, cpu_end = -1;
 };
+// Membaca path, mengubah token ASCII ke lowercase, lalu menyaring panjang/stopwords.
+// buffer dipakai ulang; counts dan w diperbarui untuk worker pemanggil.
+// Jika pemrosesan gagal, w.errors ditambah agar hasil dapat ditolak oleh caller.
 inline void process_file(const fs::path& path, std::string& buffer, Counts& counts, Worker& w) {
     try {
         std::ifstream f(path, std::ios::binary | std::ios::ate);
@@ -101,6 +110,7 @@ inline void process_file(const fs::path& path, std::string& buffer, Counts& coun
         w.bytes += static_cast<uint64_t>(n);
         std::string word;
         word.reserve(32);
+        // Hitung token yang lolos filter, lalu kosongkan word untuk token berikutnya.
         auto flush = [&]() {
             if (word.size() >= 3 && STOPWORDS.find(word) == STOPWORDS.end()) {
                 counts[word]++;
@@ -117,15 +127,20 @@ inline void process_file(const fs::path& path, std::string& buffer, Counts& coun
         if (!word.empty()) flush();
     } catch (...) { w.errors++; }
 }
+// Memeriksa errors seluruh workers; melempar error jika ada pemrosesan yang gagal.
 inline void check_workers(const std::vector<Worker>& workers) {
     uint64_t errors = 0;
     for (const auto& w : workers) errors += w.errors;
     if (errors) throw std::runtime_error("Gagal memproses " + std::to_string(errors) + " file; hasil ditolak");
 }
+// Menambahkan frekuensi local ke global; dipanggil tanpa penulisan bersamaan ke global.
 inline void merge(Counts& global, const Counts& local) {
     for (const auto& kv : local) global[kv.first] += kv.second;
 }
+// Durasi fase dalam detik: scan, compute, agregasi, ekspor, dan total pipeline.
 struct Timings { double scan = 0, compute = 0, aggregation = 0, export_sec = 0, pipeline = 0; };
+// Menulis counts ke path sebagai TSV terurut alfabet; path kosong berarti dilewati.
+// Format: kata<TAB>frekuensi<LF>. Direktori induk output harus sudah ada.
 inline void export_counts(const Counts& counts, const fs::path& path) {
     if (path.empty()) return;
     std::vector<const Counts::value_type*> sorted;
@@ -138,6 +153,8 @@ inline void export_counts(const Counts& counts, const fs::path& path) {
     out.close();
     if (!out) throw std::runtime_error("Penulisan counts gagal");
 }
+// Memeriksa total frekuensi lalu menulis metrik JSON ke terminal dan o.metrics_path.
+// requested: worker diminta; workers: statistik aktual; t: durasi fase dari main.
 inline void report(const std::string& paradigm, const Options& o, int requested,
                    const Counts& counts, const std::vector<Worker>& workers, const Timings& t) {
     check_workers(workers);
@@ -178,10 +195,12 @@ inline void report(const std::string& paradigm, const Options& o, int requested,
 
 ## src/serial.cpp
 
-SHA-256: `c3745f9ad8fd77289415e8f8ac4e48e52f1f2d1232a9cec8cc09180415c28e99`
+SHA-256: `1bdf64a49326ff6249c5c3f518a733d6efc5553b55b72eeaf148942800bf9e70`
 
 ```cpp
 #include "wordcount.hpp"
+// Menjalankan word count berurutan dengan satu worker dan satu map frekuensi.
+// Argumen: [direktori] [--counts file.tsv] [--metrics file.json].
 int main(int argc, char** argv) {
     try {
         const auto o = wc::options(argc, argv);
@@ -210,11 +229,13 @@ int main(int argc, char** argv) {
 
 ## src/openmp.cpp
 
-SHA-256: `30f7a4b9d163ecd5111ff138ddb4dda7b461e59e8aab636bcd3e2732ddf709ba`
+SHA-256: `ddd471960bb10d93cc41c33329d8353780ca1ea02ead5be7122b039881395389`
 
 ```cpp
 #include "wordcount.hpp"
 #include <omp.h>
+// Membagi file ke beberapa thread dengan map lokal, lalu menggabungkan hasilnya.
+// Argumen: [direktori] [thread] [--schedule static|dynamic|guided] [--chunk N].
 int main(int argc, char** argv) {
     try {
         const auto o = wc::options(argc, argv, true);
@@ -248,6 +269,7 @@ int main(int argc, char** argv) {
         const auto compute_end = wc::Clock::now();
         workers.resize(actual);
         wc::check_workers(workers);
+        // Region paralel sudah selesai; merge map dilakukan sekuensial tanpa critical.
         wc::Counts counts = std::move(maps[0]);
         for (int t = 1; t < actual; ++t) { wc::merge(counts, maps[t]); maps[t].clear(); }
         const auto agg_end = wc::Clock::now();
@@ -263,7 +285,7 @@ int main(int argc, char** argv) {
 
 ## src/mpi_wordcount.cpp
 
-SHA-256: `3347b59c89460b0097fde7b4bb31a00afe359ba38cf4b891f2ff893bb35bbcec`
+SHA-256: `f06e37e975828fdf851fbba0a7691caf163e8d3e7624bba886cc16ea67aa5413`
 
 ```cpp
 #include "wordcount.hpp"
@@ -271,6 +293,7 @@ SHA-256: `3347b59c89460b0097fde7b4bb31a00afe359ba38cf4b891f2ff893bb35bbcec`
 #include <sstream>
 
 // Transfer payload dalam potongan; ukuran pesan tidak diturunkan langsung ke int.
+// Mengirim payload teks ke rank 0: panjang uint64_t, lalu potongan data maksimal 64 MiB.
 static void send_payload(const std::string& payload) {
     uint64_t n = payload.size();
     MPI_Send(&n, 1, MPI_UINT64_T, 0, 0, MPI_COMM_WORLD);
@@ -280,6 +303,7 @@ static void send_payload(const std::string& payload) {
         offset += chunk;
     }
 }
+// Menerima payload dari rank sumber dan menambahkan frekuensinya ke counts milik rank 0.
 static void receive_merge(int rank, wc::Counts& counts) {
     uint64_t n = 0;
     MPI_Recv(&n, 1, MPI_UINT64_T, rank, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
@@ -295,6 +319,8 @@ static void receive_merge(int rank, wc::Counts& counts) {
     while (in >> word >> count) counts[word] += count;
     if (!in.eof()) throw std::runtime_error("Payload MPI tidak valid");
 }
+// Membagi indeks file secara siklik per rank, lalu menggabungkan hasil di rank 0.
+// Argumen: [direktori] dan opsi ekspor; jumlah proses ditentukan oleh mpirun -np N.
 int main(int argc, char** argv) {
     MPI_Init(&argc, &argv);
     int rank = 0, size = 1;

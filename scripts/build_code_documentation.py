@@ -321,7 +321,7 @@ def build():
         for title,key in [('Error dan batas perilaku','errors'),('Efek samping dan paralelisme','effects'),('Biaya','cost')]:body+=f'<p><b>{title}:</b> {html.escape(rec[key])}</p>'
         body+=f'<h3>Kode asli</h3><pre><code>{code}</code></pre><blockquote><b>Kalimat untuk presentasi</b><p>{html.escape(rec["spoken"])}</p></blockquote></article>'
         cards.append(body)
-    md += ['\n## Identitas dan pemutakhiran dokumentasi\n','Nomor baris mengikuti sumber saat generator dijalankan. `FUNCTION_INDEX.json` menyimpan signature, rentang, kode asli, dan hash setiap file. `VERIFIKASI.json` mencatat pemeriksaan cakupan; `SHA256SUMS` mencakup artefak dokumentasi ini. Jika sumber berubah, bangun ulang dan periksa penjelasan manual agar tetap sesuai.\n','```bash','build/report-venv/bin/python scripts/build_code_documentation.py','```','\nKode sumber dan binary tidak diubah. Dokumentasi menerangkan perilaku yang ada, termasuk batas parser, penanganan error, dan perbedaan cakupan timer.']
+    md += ['\n## Identitas dan pemutakhiran dokumentasi\n','Source aktif kini dilengkapi komentar langsung pada setiap fungsi C++. Snapshot benchmark tetap menyimpan versi sebelum penambahan komentar. Nomor baris mengikuti sumber saat generator dijalankan. `FUNCTION_INDEX.json` menyimpan signature, rentang, kode asli, dan hash setiap file. `VERIFIKASI.json` mencatat pemeriksaan cakupan; `SHA256SUMS` mencakup artefak dokumentasi ini. Jika sumber berubah, bangun ulang dan periksa penjelasan manual agar tetap sesuai.\n','```bash','build/report-venv/bin/python scripts/build_code_documentation.py','```','\nKode sumber dan binary tidak diubah. Dokumentasi menerangkan perilaku yang ada, termasuk batas parser, penanganan error, dan perbedaan cakupan timer.']
     (OUT/'DOKUMENTASI_SOURCE.md').write_text('\n'.join(md)+'\n')
     # Full source appendix preserves the entire file, including includes, declarations and pragmas.
     full=['# Source lengkap dengan nomor baris\n','Seluruh kode berikut diambil verbatim dari empat file src; nomor baris ditampilkan oleh viewer HTML dan metadata indeks.\n']
@@ -389,6 +389,14 @@ def write_docx(markdown):
     flush_table();doc.save(OUT/'DOKUMENTASI_SOURCE.docx')
 
 
+
+def cpp_tokens(source):
+    """Compare active source to the tested snapshot, preserving string literals."""
+    pattern = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\s+|[^\s]', re.M)
+    return [m.group() for m in pattern.finditer(source)
+            if not m.group().isspace() and not m.group().startswith(('//', '/*'))]
+
+
 def audit():
     # Independent inventory pattern: every top-level named definition plus every lambda expression.
     found=[]
@@ -422,7 +430,8 @@ def audit():
     assert all(hashes[f]==hashlib.sha256(src.encode()).hexdigest() for f,src in SOURCES.items())
     snapshot=ROOT/'statistic/runs/2026-11-30-pg19/source_snapshot'
     matches={f:(snapshot/f).exists() and (snapshot/f).read_bytes()==(ROOT/f).read_bytes() for f in FILES}
-    report=dict(named_functions=len(found),lambdas=len(lambdas),source_files=len(FILES),all_callables_documented=True,all_snippets_verbatim=True,all_sections_have_contract_flow_errors_and_presenter_notes=True,source_unchanged_during_generation=True,html_and_word_snippets_verified=True,word_presenter_explanations_verified=True,source_sha256=hashes,matches_benchmark_snapshot=matches,scope='All C++ application code in src/. Python scripts and tests are supporting tools, not part of this function inventory.')
+    comments_only={f:(snapshot/f).exists() and cpp_tokens((snapshot/f).read_text())==cpp_tokens((ROOT/f).read_text()) for f in FILES}
+    report=dict(code_tokens_match_benchmark_snapshot=comments_only,named_functions=len(found),lambdas=len(lambdas),source_files=len(FILES),all_callables_documented=True,all_snippets_verbatim=True,all_sections_have_contract_flow_errors_and_presenter_notes=True,source_unchanged_during_generation=True,html_and_word_snippets_verified=True,word_presenter_explanations_verified=True,source_sha256=hashes,matches_benchmark_snapshot=matches,scope='All C++ application code in src/. Python scripts and tests are supporting tools, not part of this function inventory.')
     (OUT/'VERIFIKASI.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
 
 if __name__=='__main__':build()

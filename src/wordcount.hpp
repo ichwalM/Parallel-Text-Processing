@@ -17,6 +17,7 @@ namespace wc {
 namespace fs = std::filesystem;
 using Clock = std::chrono::steady_clock;
 using Counts = std::unordered_map<std::string, uint64_t>;
+// Mengembalikan selisih waktu a ke b dalam satuan detik.
 inline double seconds(Clock::time_point a, Clock::time_point b) {
     return std::chrono::duration<double>(b - a).count();
 }
@@ -38,11 +39,14 @@ inline const std::unordered_set<std::string> STOPWORDS = {
     "both", "same", "between", "against", "long", "many", "found"
 
 };
+// Opsi input/ekspor; workers, schedule, dan chunk digunakan oleh OpenMP.
 struct Options {
     fs::path directory = "Dataset/pg19_all", counts_path, metrics_path;
     int workers = 4, chunk = 4;
     std::string schedule = "dynamic";
 };
+// Membaca direktori dan opsi dari argc/argv; openmp mengaktifkan opsi thread/scheduling.
+// Mengembalikan Options, atau melempar error jika argumen yang diperiksa tidak valid.
 inline Options options(int argc, char** argv, bool openmp = false) {
     Options o;
     int i = 1;
@@ -66,6 +70,7 @@ inline Options options(int argc, char** argv, bool openmp = false) {
         throw std::runtime_error("Berkas counts dan metrics harus berbeda");
     return o;
 }
+// Mencari file .txt dalam dir secara rekursif dan mengembalikan daftar path terurut.
 inline std::vector<fs::path> discover(const fs::path& dir) {
     std::vector<fs::path> files;
     for (const auto& e : fs::recursive_directory_iterator(dir))
@@ -74,11 +79,15 @@ inline std::vector<fs::path> discover(const fs::path& dir) {
     if (files.empty()) throw std::runtime_error("Tidak ada file .txt: " + dir.string());
     return files;
 }
+// Statistik per worker: file, byte, token valid, error, durasi, dan snapshot CPU.
 struct alignas(64) Worker {
     uint64_t files = 0, bytes = 0, words = 0, errors = 0;
     double compute_sec = 0;
     int cpu_start = -1, cpu_end = -1;
 };
+// Membaca path, mengubah token ASCII ke lowercase, lalu menyaring panjang/stopwords.
+// buffer dipakai ulang; counts dan w diperbarui untuk worker pemanggil.
+// Jika pemrosesan gagal, w.errors ditambah agar hasil dapat ditolak oleh caller.
 inline void process_file(const fs::path& path, std::string& buffer, Counts& counts, Worker& w) {
     try {
         std::ifstream f(path, std::ios::binary | std::ios::ate);
@@ -92,6 +101,7 @@ inline void process_file(const fs::path& path, std::string& buffer, Counts& coun
         w.bytes += static_cast<uint64_t>(n);
         std::string word;
         word.reserve(32);
+        // Hitung token yang lolos filter, lalu kosongkan word untuk token berikutnya.
         auto flush = [&]() {
             if (word.size() >= 3 && STOPWORDS.find(word) == STOPWORDS.end()) {
                 counts[word]++;
@@ -108,15 +118,20 @@ inline void process_file(const fs::path& path, std::string& buffer, Counts& coun
         if (!word.empty()) flush();
     } catch (...) { w.errors++; }
 }
+// Memeriksa errors seluruh workers; melempar error jika ada pemrosesan yang gagal.
 inline void check_workers(const std::vector<Worker>& workers) {
     uint64_t errors = 0;
     for (const auto& w : workers) errors += w.errors;
     if (errors) throw std::runtime_error("Gagal memproses " + std::to_string(errors) + " file; hasil ditolak");
 }
+// Menambahkan frekuensi local ke global; dipanggil tanpa penulisan bersamaan ke global.
 inline void merge(Counts& global, const Counts& local) {
     for (const auto& kv : local) global[kv.first] += kv.second;
 }
+// Durasi fase dalam detik: scan, compute, agregasi, ekspor, dan total pipeline.
 struct Timings { double scan = 0, compute = 0, aggregation = 0, export_sec = 0, pipeline = 0; };
+// Menulis counts ke path sebagai TSV terurut alfabet; path kosong berarti dilewati.
+// Format: kata<TAB>frekuensi<LF>. Direktori induk output harus sudah ada.
 inline void export_counts(const Counts& counts, const fs::path& path) {
     if (path.empty()) return;
     std::vector<const Counts::value_type*> sorted;
@@ -129,6 +144,8 @@ inline void export_counts(const Counts& counts, const fs::path& path) {
     out.close();
     if (!out) throw std::runtime_error("Penulisan counts gagal");
 }
+// Memeriksa total frekuensi lalu menulis metrik JSON ke terminal dan o.metrics_path.
+// requested: worker diminta; workers: statistik aktual; t: durasi fase dari main.
 inline void report(const std::string& paradigm, const Options& o, int requested,
                    const Counts& counts, const std::vector<Worker>& workers, const Timings& t) {
     check_workers(workers);

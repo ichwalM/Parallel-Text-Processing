@@ -1,4 +1,6 @@
 #include "wordcount.hpp"
+// Menjalankan word count berurutan dengan satu worker dan satu map frekuensi.
+// Argumen: [direktori] [--counts file.tsv] [--metrics file.json].
 int main(int argc, char** argv) {
     try {
         const auto o = wc::options(argc, argv);

@@ -10,5 +10,6 @@
   "presenter_script": "NASKAH_PRESENTER.md",
   "presenter_script_sha256": "7ca2c96f07684cf82eb4c8080c47ff07970fbc1d046b238d51c8ed5eae7939f1",
   "code_capture_manifest": "kode-vscode/capture_manifest.json",
-  "code_capture_manifest_sha256": "4d9053e7252f103a22c73e5ec34f8a706e9effdf5d42b1d7574256e35f33fb21"
+  "code_capture_manifest_sha256": "5e4b85cde746383e174d154b42361aaf49f945a9f87f7a4483b9fd54c305ef77",
+  "code_screenshots_version": "Original tested source_snapshot; current src adds explanatory comments."
 }

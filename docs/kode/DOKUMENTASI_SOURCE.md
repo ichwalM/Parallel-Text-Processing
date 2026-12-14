@@ -109,28 +109,28 @@ Makefile memakai `-O2 -std=c++17 -Wall -Wextra -Wpedantic`. OpenMP menambah `-fo
 
 | Simbol | File | Baris |
 |---|---|---|
-| [wc::seconds](#function-wc-seconds) | `src/wordcount.hpp` | 20–22 |
-| [wc::options](#function-wc-options) | `src/wordcount.hpp` | 46–68 |
-| [wc::discover](#function-wc-discover) | `src/wordcount.hpp` | 69–76 |
-| [wc::process_file](#function-wc-process-file) | `src/wordcount.hpp` | 82–110 |
-| [lambda flush](#function-lambda-flush) | `src/wordcount.hpp` | 95–101 |
-| [wc::check_workers](#function-wc-check-workers) | `src/wordcount.hpp` | 111–115 |
-| [wc::merge](#function-wc-merge) | `src/wordcount.hpp` | 116–118 |
-| [wc::export_counts](#function-wc-export-counts) | `src/wordcount.hpp` | 120–131 |
-| [lambda pembanding kata](#function-lambda-pembanding-kata) | `src/wordcount.hpp` | 125–125 |
-| [wc::report](#function-wc-report) | `src/wordcount.hpp` | 132–166 |
-| [lambda write](#function-lambda-write) | `src/wordcount.hpp` | 140–158 |
-| [Serial::main](#function-serial-main) | `src/serial.cpp` | 2–25 |
-| [OpenMP::main](#function-openmp-main) | `src/openmp.cpp` | 3–46 |
-| [MPI::send_payload](#function-mpi-send-payload) | `src/mpi_wordcount.cpp` | 6–14 |
-| [MPI::receive_merge](#function-mpi-receive-merge) | `src/mpi_wordcount.cpp` | 15–29 |
-| [MPI::main](#function-mpi-main) | `src/mpi_wordcount.cpp` | 30–82 |
+| [wc::seconds](#function-wc-seconds) | `src/wordcount.hpp` | 21–23 |
+| [wc::options](#function-wc-options) | `src/wordcount.hpp` | 50–72 |
+| [wc::discover](#function-wc-discover) | `src/wordcount.hpp` | 74–81 |
+| [wc::process_file](#function-wc-process-file) | `src/wordcount.hpp` | 91–120 |
+| [lambda flush](#function-lambda-flush) | `src/wordcount.hpp` | 105–111 |
+| [wc::check_workers](#function-wc-check-workers) | `src/wordcount.hpp` | 122–126 |
+| [wc::merge](#function-wc-merge) | `src/wordcount.hpp` | 128–130 |
+| [wc::export_counts](#function-wc-export-counts) | `src/wordcount.hpp` | 135–146 |
+| [lambda pembanding kata](#function-lambda-pembanding-kata) | `src/wordcount.hpp` | 140–140 |
+| [wc::report](#function-wc-report) | `src/wordcount.hpp` | 149–183 |
+| [lambda write](#function-lambda-write) | `src/wordcount.hpp` | 157–175 |
+| [Serial::main](#function-serial-main) | `src/serial.cpp` | 4–27 |
+| [OpenMP::main](#function-openmp-main) | `src/openmp.cpp` | 5–49 |
+| [MPI::send_payload](#function-mpi-send-payload) | `src/mpi_wordcount.cpp` | 7–15 |
+| [MPI::receive_merge](#function-mpi-receive-merge) | `src/mpi_wordcount.cpp` | 17–31 |
+| [MPI::main](#function-mpi-main) | `src/mpi_wordcount.cpp` | 34–86 |
 
 <a id="function-wc-seconds"></a>
 
 ## 01. wc::seconds
 
-Sumber: [src/wordcount.hpp:20](../../src/wordcount.hpp#L20), baris 20–22.
+Sumber: [src/wordcount.hpp:21](../../src/wordcount.hpp#L21), baris 21–23.
 
 **Tujuan:** Mengubah selisih dua titik waktu steady_clock menjadi detik bertipe double.
 
@@ -170,7 +170,7 @@ inline double seconds(Clock::time_point a, Clock::time_point b) {
 
 ## 02. wc::options
 
-Sumber: [src/wordcount.hpp:46](../../src/wordcount.hpp#L46), baris 46–68.
+Sumber: [src/wordcount.hpp:50](../../src/wordcount.hpp#L50), baris 50–72.
 
 **Tujuan:** Mengurai argumen command line menjadi Options yang dipakai ketiga executable.
 
@@ -234,7 +234,7 @@ inline Options options(int argc, char** argv, bool openmp = false) {
 
 ## 03. wc::discover
 
-Sumber: [src/wordcount.hpp:69](../../src/wordcount.hpp#L69), baris 69–76.
+Sumber: [src/wordcount.hpp:74](../../src/wordcount.hpp#L74), baris 74–81.
 
 **Tujuan:** Menemukan dan mengurutkan semua file regular berekstensi tepat .txt pada direktori input.
 
@@ -279,7 +279,7 @@ inline std::vector<fs::path> discover(const fs::path& dir) {
 
 ## 04. wc::process_file
 
-Sumber: [src/wordcount.hpp:82](../../src/wordcount.hpp#L82), baris 82–110.
+Sumber: [src/wordcount.hpp:91](../../src/wordcount.hpp#L91), baris 91–120.
 
 **Tujuan:** Membaca satu file utuh, membentuk token ASCII, menyaring token, lalu menambahkan frekuensi ke map dan statistik worker.
 
@@ -326,6 +326,7 @@ inline void process_file(const fs::path& path, std::string& buffer, Counts& coun
         w.bytes += static_cast<uint64_t>(n);
         std::string word;
         word.reserve(32);
+        // Hitung token yang lolos filter, lalu kosongkan word untuk token berikutnya.
         auto flush = [&]() {
             if (word.size() >= 3 && STOPWORDS.find(word) == STOPWORDS.end()) {
                 counts[word]++;
@@ -351,7 +352,7 @@ inline void process_file(const fs::path& path, std::string& buffer, Counts& coun
 
 ## 05. lambda flush
 
-Sumber: [src/wordcount.hpp:95](../../src/wordcount.hpp#L95), baris 95–101.
+Sumber: [src/wordcount.hpp:105](../../src/wordcount.hpp#L105), baris 105–111.
 
 **Tujuan:** Menyelesaikan token yang sudah terkumpul di variabel word.
 
@@ -393,7 +394,7 @@ auto flush = [&]() {
 
 ## 06. wc::check_workers
 
-Sumber: [src/wordcount.hpp:111](../../src/wordcount.hpp#L111), baris 111–115.
+Sumber: [src/wordcount.hpp:122](../../src/wordcount.hpp#L122), baris 122–126.
 
 **Tujuan:** Menolak hasil bila setidaknya satu worker mencatat kegagalan.
 
@@ -433,7 +434,7 @@ inline void check_workers(const std::vector<Worker>& workers) {
 
 ## 07. wc::merge
 
-Sumber: [src/wordcount.hpp:116](../../src/wordcount.hpp#L116), baris 116–118.
+Sumber: [src/wordcount.hpp:128](../../src/wordcount.hpp#L128), baris 128–130.
 
 **Tujuan:** Menambahkan frekuensi dari satu map lokal ke map global.
 
@@ -473,7 +474,7 @@ inline void merge(Counts& global, const Counts& local) {
 
 ## 08. wc::export_counts
 
-Sumber: [src/wordcount.hpp:120](../../src/wordcount.hpp#L120), baris 120–131.
+Sumber: [src/wordcount.hpp:135](../../src/wordcount.hpp#L135), baris 135–146.
 
 **Tujuan:** Menyimpan seluruh tabel frekuensi dalam format TSV kanonis yang dapat dibandingkan byte dan hash-nya.
 
@@ -524,7 +525,7 @@ inline void export_counts(const Counts& counts, const fs::path& path) {
 
 ## 09. lambda pembanding kata
 
-Sumber: [src/wordcount.hpp:125](../../src/wordcount.hpp#L125), baris 125–125.
+Sumber: [src/wordcount.hpp:140](../../src/wordcount.hpp#L140), baris 140–140.
 
 **Tujuan:** Membandingkan dua pointer pasangan map berdasarkan string kata untuk std::sort.
 
@@ -561,7 +562,7 @@ Sumber: [src/wordcount.hpp:125](../../src/wordcount.hpp#L125), baris 125–125.
 
 ## 10. wc::report
 
-Sumber: [src/wordcount.hpp:132](../../src/wordcount.hpp#L132), baris 132–166.
+Sumber: [src/wordcount.hpp:149](../../src/wordcount.hpp#L149), baris 149–183.
 
 **Tujuan:** Memvalidasi total token lalu mencetak metrik JSON ke stdout dan opsional ke file.
 
@@ -640,7 +641,7 @@ inline void report(const std::string& paradigm, const Options& o, int requested,
 
 ## 11. lambda write
 
-Sumber: [src/wordcount.hpp:140](../../src/wordcount.hpp#L140), baris 140–158.
+Sumber: [src/wordcount.hpp:157](../../src/wordcount.hpp#L157), baris 157–175.
 
 **Tujuan:** Menulis objek JSON metrik yang sama ke stream pilihan pemanggil.
 
@@ -696,7 +697,7 @@ auto write = [&](std::ostream& out) {
 
 ## 12. Serial::main
 
-Sumber: [src/serial.cpp:2](../../src/serial.cpp#L2), baris 2–25.
+Sumber: [src/serial.cpp:4](../../src/serial.cpp#L4), baris 4–27.
 
 **Tujuan:** Mengorkestrasi pemrosesan sekuensial dan menghasilkan baseline.
 
@@ -761,7 +762,7 @@ int main(int argc, char** argv) {
 
 ## 13. OpenMP::main
 
-Sumber: [src/openmp.cpp:3](../../src/openmp.cpp#L3), baris 3–46.
+Sumber: [src/openmp.cpp:5](../../src/openmp.cpp#L5), baris 5–49.
 
 **Tujuan:** Mengatur runtime OpenMP, memproses file dengan map per thread, lalu menggabungkan hasil.
 
@@ -827,6 +828,7 @@ int main(int argc, char** argv) {
         const auto compute_end = wc::Clock::now();
         workers.resize(actual);
         wc::check_workers(workers);
+        // Region paralel sudah selesai; merge map dilakukan sekuensial tanpa critical.
         wc::Counts counts = std::move(maps[0]);
         for (int t = 1; t < actual; ++t) { wc::merge(counts, maps[t]); maps[t].clear(); }
         const auto agg_end = wc::Clock::now();
@@ -847,7 +849,7 @@ int main(int argc, char** argv) {
 
 ## 14. MPI::send_payload
 
-Sumber: [src/mpi_wordcount.cpp:6](../../src/mpi_wordcount.cpp#L6), baris 6–14.
+Sumber: [src/mpi_wordcount.cpp:7](../../src/mpi_wordcount.cpp#L7), baris 7–15.
 
 **Tujuan:** Mengirim string hasil serialisasi map ke rank 0 menggunakan pesan panjang dan potongan data.
 
@@ -893,7 +895,7 @@ static void send_payload(const std::string& payload) {
 
 ## 15. MPI::receive_merge
 
-Sumber: [src/mpi_wordcount.cpp:15](../../src/mpi_wordcount.cpp#L15), baris 15–29.
+Sumber: [src/mpi_wordcount.cpp:17](../../src/mpi_wordcount.cpp#L17), baris 17–31.
 
 **Tujuan:** Menerima payload dari satu rank dan mengakumulasikan pasangan kata/frekuensi ke map rank 0.
 
@@ -947,7 +949,7 @@ static void receive_merge(int rank, wc::Counts& counts) {
 
 ## 16. MPI::main
 
-Sumber: [src/mpi_wordcount.cpp:30](../../src/mpi_wordcount.cpp#L30), baris 30–82.
+Sumber: [src/mpi_wordcount.cpp:34](../../src/mpi_wordcount.cpp#L34), baris 34–86.
 
 **Tujuan:** Mengorkestrasi pemrosesan siklik per rank, validasi kolektif, pengumpulan statistik, dan agregasi pusat.
 
@@ -1041,7 +1043,7 @@ int main(int argc, char** argv) {
 
 ## Identitas dan pemutakhiran dokumentasi
 
-Nomor baris mengikuti sumber saat generator dijalankan. `FUNCTION_INDEX.json` menyimpan signature, rentang, kode asli, dan hash setiap file. `VERIFIKASI.json` mencatat pemeriksaan cakupan; `SHA256SUMS` mencakup artefak dokumentasi ini. Jika sumber berubah, bangun ulang dan periksa penjelasan manual agar tetap sesuai.
+Source aktif kini dilengkapi komentar langsung pada setiap fungsi C++. Snapshot benchmark tetap menyimpan versi sebelum penambahan komentar. Nomor baris mengikuti sumber saat generator dijalankan. `FUNCTION_INDEX.json` menyimpan signature, rentang, kode asli, dan hash setiap file. `VERIFIKASI.json` mencatat pemeriksaan cakupan; `SHA256SUMS` mencakup artefak dokumentasi ini. Jika sumber berubah, bangun ulang dan periksa penjelasan manual agar tetap sesuai.
 
 ```bash
 build/report-venv/bin/python scripts/build_code_documentation.py
